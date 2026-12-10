@@ -1,0 +1,170 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelfont{rm}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{muted}{HTML}{4A5568}
+
+\newcommand{\hrules}{\rule{\linewidth}{0.5mm}}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=primary,
+	urlcolor=accent,
+	pdftitle={E18. Programación de sistemas que utilizan cómputo paralelo y memoria distribuida}
+}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushleft}
+				\framebox{\parbox{0.9\textwidth}{\centering\footnotesize\color{muted} IPN}}
+			\end{flushleft}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.5\textwidth}
+			\centering
+			{\scshape\Large Instituto Politécnico Nacional} \\[0.3cm]
+			{\scshape\large Escuela Superior de Cómputo}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushright}
+				\framebox{\parbox{0.9\textwidth}{\centering\footnotesize\color{muted} ESCOM}}
+			\end{flushright}
+		\end{minipage}
+		
+		\vspace{1.5cm}
+		
+		{\large\textbf{Ingeniería en Inteligencia Artificial}} \\[1.5cm]
+		
+		{\Large\textbf{Cómputo Paralelo}} \\[2cm]
+		
+		\hrules
+		\vspace{0.4cm}
+		{\huge\bfseries 
+			Práctica 04: Funciones de base radial
+		} \\[0.4cm]
+		\hrules
+		\vspace{2.5cm}
+		
+		% --- INFORMACIÓN PERSONAL ---
+		\begin{minipage}{0.8\textwidth}
+			\begin{flushleft} \large
+				\textbf{Profesor:} \\
+				José Alfredo Jimenez Benitez  
+				\\[1cm]
+				Velázquez Arrieta Eduardo Uriel
+			\end{flushleft}
+		\end{minipage}
+		
+		\vfill
+		
+		{\large Fecha de entrega: Noviembre 2026}
+		
+	\end{titlepage}
+	
+	\begin{center}
+		{\LARGE\bfseries\color{primary} E18. Programación de sistemas que utilizan cómputo paralelo y memoria distribuida}\\[6pt]
+		{\normalsize\color{muted} Investigación, análisis técnico y ejemplos de aplicación}
+	\end{center}
+	
+	\vspace{4pt}
+	\hrule
+	\vspace{12pt}
+	
+	\section{¿Qué es un sistema distribuido?}
+	
+	Un \textbf{sistema distribuido} es un conjunto de nodos computacionales independientes (procesadores, servidores o máquinas) conectados mediante una red que se coordinan a través del paso de mensajes para resolver tareas y presentarse ante el usuario como un sistema coherente y unificado.
+	
+	A diferencia de un sistema monolítico o de memoria compartida centralizada, cada nodo en un sistema distribuido posee su propio entorno local de ejecución y memoria privada, sin depender de un reloj físico global ni de un espacio de direcciones único compartido por hardware.
+	
+	\subsection*{Propiedades fundamentales}
+	
+	\begin{itemize}
+		\item \textbf{Concurrencia y paralelismo:} Múltiples nodos ejecutan cálculos o atienden solicitudes de manera simultánea.
+		\item \textbf{Escalabilidad horizontal:} Agregar más nodos incrementa la capacidad de cómputo y almacenamiento sin depender exclusivamente de mejorar la capacidad vertical de un único equipo.
+		\item \textbf{Tolerancia a fallos parciales:} La caída de un nodo o de un enlace de red no detiene necesariamente el funcionamiento global del sistema cuando existen mecanismos de replicación, recuperación o reintentos.
+		\item \textbf{Ausencia de reloj global y memoria compartida física:} La sincronización entre procesos se gestiona mediante protocolos lógicos o barreras de comunicación, y todo intercambio de estado ocurre de forma explícita a través de la red.
+	\end{itemize}
+	
+	\section{¿Cómo se implementa la memoria distribuida?}
+	
+	En una arquitectura de \textbf{memoria distribuida}, cada nodo o proceso tiene acceso directo únicamente a su \textbf{memoria RAM local}. Para leer o modificar datos almacenados en otro nodo, los procesos deben enviar y recibir mensajes a través de una red de interconexión de alta velocidad.
+	
+	La implementación práctica integra particionamiento de datos, transporte físico de baja latencia y bibliotecas o entornos de ejecución especializados:
+	
+	\begin{enumerate}
+		\item \textbf{Particionamiento y distribución de datos:} El dominio del problema (matrices, arreglos multidimensionales, grafos o particiones de conjuntos de datos) se divide en subbloques asignados a distintos procesos o rangos. Cada nodo mantiene y procesa su subconjunto en su propia memoria local.
+		\item \textbf{Paso de mensajes explícito:} Los procesos intercambian información y puntos de sincronización mediante primitivas punto a punto (\texttt{send} / \texttt{recv}) o comunicaciones colectivas (\texttt{broadcast}, \texttt{scatter}, \texttt{gather}, \texttt{reduce}).
+		\item \textbf{Redes de interconexión de baja latencia:} En entornos de cómputo de alto rendimiento (HPC) se utilizan redes como InfiniBand, RoCE o Ethernet de alta velocidad, apoyadas por protocolos de acceso directo a memoria remota (RDMA) que reducen la sobrecarga del sistema operativo.
+		\item \textbf{Modelos y capas de programación:}
+		\begin{itemize}
+			\item \textbf{Paso de mensajes explícito:} Estándares como \textbf{MPI} (\texttt{Open MPI}, \texttt{MPICH}) ofrecen control determinista sobre qué datos viajan, en qué momento y entre qué procesos.
+			\item \textbf{Espacio de direcciones global particionado (PGAS) y memoria compartida distribuida (DSM):} Lenguajes y bibliotecas como \texttt{Chapel} o \texttt{UPC++} proporcionan una vista lógica global sobre memoria que físicamente reside en distintos nodos.
+		\end{itemize}
+	\end{enumerate}
+	
+	\section{Análisis y ejemplos de sistemas con cómputo paralelo y memoria distribuida}
+	
+	\subsection{Análisis técnico: ventajas, retos y compensaciones}
+	
+	\begin{itemize}
+		\item \textbf{Escalabilidad de memoria y ancho de banda agregado:} Al incorporar nuevos nodos no solo aumentan los núcleos de procesamiento, sino también la capacidad total de memoria RAM y el ancho de banda acumulado hacia ella, superando el límite físico de un único bus de memoria compartida.
+		\item \textbf{Costo de comunicación y latencia de red:} Transferir datos a través de la red tiene una latencia órdenes de magnitud mayor que acceder a la memoria local. Si la granularidad del cómputo por iteración es pequeña frente al volumen de datos comunicados, el tiempo de red domina sobre el tiempo de cálculo y limita la aceleración paralela (\textit{speedup}).
+		\item \textbf{Balance de carga y sincronización:} En problemas con estructuras irregulares (como grafos dispersos o mallas adaptativas), una distribución desigual del trabajo provoca que los nodos más rápidos permanezcan inactivos esperando a los más lentos en operaciones colectivas o barreras globales.
+	\end{itemize}
+	
+	\subsection{Comparativa de sistemas y tecnologías}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}}
+			\toprule
+			\textbf{Sistema / Tecnología} & \textbf{Dominio principal} & \textbf{Modelo de memoria distribuida y ejecución} & \textbf{Caso de uso típico} \\
+			\midrule
+			\textbf{Clústeres HPC con MPI} (\texttt{Open MPI} / \texttt{MPICH}) & Cómputo científico y simulación numérica & Procesos distribuidos en múltiples nodos con paso de mensajes explícito y comunicaciones colectivas & Dinámica de fluidos computacional (CFD), modelado climático, química cuántica \\
+			\addlinespace
+			\textbf{Apache Spark} & Procesamiento masivo de datos y analítica & Conjuntos de datos resilientes distribuidos (\texttt{RDD} / \texttt{DataFrame}) particionados en la memoria de nodos trabajadores & Agregaciones a gran escala, procesos ETL distribuidos, analítica de registros \\
+			\addlinespace
+			\textbf{Ray} & Cómputo paralelo y sistemas distribuidos en Python & Almacén de objetos distribuido en memoria por nodo (\textit{object store}) combinado con tareas y actores remotos & Ajuste de hiperparámetros, aprendizaje por refuerzo, inferencia paralela \\
+			\addlinespace
+			\textbf{Entrenamiento distribuido (PyTorch DDP / Megatron-LM)} & Aprendizaje profundo a gran escala & Particionamiento de datos, tensores y etapas de modelo entre múltiples GPUs y nodos mediante colectivas & Entrenamiento de redes neuronales profundas y modelos de lenguaje sobre clústeres \\
+			\bottomrule
+		\end{tabularx}
+	\end{center}
+	
+	\subsection{Ejemplos concretos en operación}
+	
+	\begin{itemize}
+		\item \textbf{Simulación científica en clústeres HPC con MPI:} Una malla bidimensional o tridimensional se divide por subdominios entre $P$ procesos distribuidos en varios nodos. En cada paso temporal, cada proceso actualiza sus celdas internas en memoria local, intercambia únicamente las celdas de frontera (\textit{halo} o \textit{ghost cells}) con sus procesos vecinos mediante \texttt{MPI\_Sendrecv} y consolida métricas globales con \texttt{MPI\_Allreduce}.
+		\item \textbf{Procesamiento distribuido de datos con Apache Spark:} Un conjunto de datos de gran volumen se particiona entre la memoria RAM de decenas de nodos ejecutores. Las transformaciones locales (\texttt{map}, \texttt{filter}) se ejecutan sin tráfico entre nodos, mientras que las operaciones de agrupación por clave (\texttt{groupByKey}, \texttt{join}) coordinan un intercambio controlado de particiones (\textit{shuffle}) a través de la red.
+		\item \textbf{Ejecución paralela en clústeres con Ray:} Un programa distribuye tareas asíncronas y actores con estado entre distintos nodos. Los resultados intermedios de gran tamaño se depositan en la memoria compartida local de cada nodo y se referencian mediante identificadores únicos, evitando copias innecesarias cuando varias tareas del mismo nodo los consumen.
+	\end{itemize}
+	
+	\section{Evidencias recomendadas para la entrega E18}
+	
+	Para respaldar la actividad en esta sección de entrega, se sugiere adjuntar:
+	
+	\begin{itemize}
+		\item \textbf{Código fuente y configuración:} Archivo fuente del programa paralelo en memoria distribuida (por ejemplo, utilizando \texttt{MPI} en C/C++ o \texttt{mpi4py} en Python) junto con el comando de ejecución que especifique el número de procesos y nodos.
+		\item \textbf{Registros o capturas de ejecución:} Salida de consola obtenida al ejecutar el programa con distintos números de procesos (por ejemplo, $P = 1, 2, 4$), verificando la consistencia del resultado y registrando los tiempos de ejecución.
+		\item \textbf{Análisis breve de rendimiento:} Interpretación de los tiempos medidos, identificando el impacto de la comunicación frente al cómputo local.
+	\end{itemize}
+	
+\end{document}
