@@ -1,0 +1,93 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Desarrollo}{4}{}%
+\contentsline {subsection}{\numberline {1.1}JIT}{4}{}%
+\contentsline {subsubsection}{\numberline {1.1.1}Fundamentos e Historia}{4}{}%
+\contentsline {subsubsection}{\numberline {1.1.2}Estructura de Trabajo}{4}{}%
+\contentsline {subsubsection}{\numberline {1.1.3}Roles involucrados}{5}{}%
+\contentsline {subsubsection}{\numberline {1.1.4}Artefactos/documentos utilizados:}{5}{}%
+\contentsline {subsubsection}{\numberline {1.1.5}Procesos o actividades a realizar:}{5}{}%
+\contentsline {subsubsection}{\numberline {1.1.6}Cómo realizan sus gestiones: Mediante Gestión Visual}{5}{}%
+\contentsline {subsubsection}{\numberline {1.1.7}Planificación y Control}{5}{}%
+\contentsline {subsubsection}{\numberline {1.1.8}Ventajas y desventajas}{6}{}%
+\contentsline {subsubsection}{\numberline {1.1.9}Aplicación en Proyectos de Inteligencia Artificial}{6}{}%
+\contentsline {subsection}{\numberline {1.2}Métrica V3}{7}{}%
+\contentsline {subsubsection}{\numberline {1.2.1}Fundamentos e Historia}{7}{}%
+\contentsline {subsubsection}{\numberline {1.2.2}Estructura de Trabajo}{7}{}%
+\contentsline {subsubsection}{\numberline {1.2.3}Roles involucrados}{8}{}%
+\contentsline {subsubsection}{\numberline {1.2.4}Artefactos/documentos utilizados:}{8}{}%
+\contentsline {subsubsection}{\numberline {1.2.5}Procesos o actividades a realizar:}{8}{}%
+\contentsline {subsubsection}{\numberline {1.2.6}Cómo realizan sus gestiones: Mediante Hitos y Entregables Formales}{8}{}%
+\contentsline {subsubsection}{\numberline {1.2.7}Planificación y Control}{9}{}%
+\contentsline {subsubsection}{\numberline {1.2.8}Ventajas y desventajas}{9}{}%
+\contentsline {subsubsection}{\numberline {1.2.9}Aplicación en Proyectos de Inteligencia Artificial}{9}{}%
+\contentsline {subsection}{\numberline {1.3}PRINCE2}{9}{}%
+\contentsline {subsubsection}{\numberline {1.3.1}Fundamentos e Historia}{9}{}%
+\contentsline {subsubsection}{\numberline {1.3.2}Estructura de Trabajo}{10}{}%
+\contentsline {subsubsection}{\numberline {1.3.3}Roles involucrados}{11}{}%
+\contentsline {subsubsection}{\numberline {1.3.4}Artefactos/documentos utilizados:}{11}{}%
+\contentsline {subsubsection}{\numberline {1.3.5}Procesos o actividades a realizar:}{11}{}%
+\contentsline {subsubsection}{\numberline {1.3.6}Cómo realizan sus gestiones: Gestión por Excepción}{11}{}%
+\contentsline {subsubsection}{\numberline {1.3.7}Planificación y Control}{11}{}%
+\contentsline {subsubsection}{\numberline {1.3.8}Ventajas y desventajas}{12}{}%
+\contentsline {subsubsection}{\numberline {1.3.9}Aplicación en Proyectos de Inteligencia Artificial}{12}{}%
+\contentsline {subsection}{\numberline {1.4}SSADM (Structured Systems Analysis and Design Method)}{12}{}%
+\contentsline {subsubsection}{\numberline {1.4.1}Fundamentos e Historia}{12}{}%
+\contentsline {subsubsection}{\numberline {1.4.2}Estructura de Trabajo}{13}{}%
+\contentsline {subsubsection}{\numberline {1.4.3}Roles involucrados}{13}{}%
+\contentsline {subsubsection}{\numberline {1.4.4}Artefactos/documentos utilizados:}{14}{}%
+\contentsline {subsubsection}{\numberline {1.4.5}Procesos o actividades a realizar:}{14}{}%
+\contentsline {subsubsection}{\numberline {1.4.6}Cómo realizan sus gestiones: Mediante Transición Documental}{14}{}%
+\contentsline {subsubsection}{\numberline {1.4.7}Planificación y Control}{14}{}%
+\contentsline {subsubsection}{\numberline {1.4.8}Ventajas y desventajas}{14}{}%
+\contentsline {subsubsection}{\numberline {1.4.9}Aplicación en Proyectos de Inteligencia Artificial}{15}{}%
+\contentsline {subsection}{\numberline {1.5}SCRUM}{15}{}%
+\contentsline {subsubsection}{\numberline {1.5.1}Fundamentos e Historia}{15}{}%
+\contentsline {subsubsection}{\numberline {1.5.2}Estructura de Trabajo}{15}{}%
+\contentsline {subsubsection}{\numberline {1.5.3}Roles involucrados}{16}{}%
+\contentsline {subsubsection}{\numberline {1.5.4}Artefactos/documentos utilizados:}{16}{}%
+\contentsline {subsubsection}{\numberline {1.5.5}Procesos o actividades a realizar:}{16}{}%
+\contentsline {subsubsection}{\numberline {1.5.6}Cómo realizan sus gestiones: Empirismo}{16}{}%
+\contentsline {subsubsection}{\numberline {1.5.7}Planificación y Control}{16}{}%
+\contentsline {subsubsection}{\numberline {1.5.8}Ventajas y desventajas}{17}{}%
+\contentsline {subsubsection}{\numberline {1.5.9}Aplicación en Proyectos de Inteligencia Artificial}{17}{}%
+\contentsline {subsection}{\numberline {1.6}XP (eXtreme Programming)}{17}{}%
+\contentsline {subsubsection}{\numberline {1.6.1}Fundamentos e Historia}{17}{}%
+\contentsline {subsubsection}{\numberline {1.6.2}Estructura de Trabajo}{18}{}%
+\contentsline {subsubsection}{\numberline {1.6.3}Roles involucrados}{18}{}%
+\contentsline {subsubsection}{\numberline {1.6.4}Artefactos/documentos utilizados:}{19}{}%
+\contentsline {subsubsection}{\numberline {1.6.5}Procesos o actividades a realizar:}{19}{}%
+\contentsline {subsubsection}{\numberline {1.6.6}Cómo realizan sus gestiones: Mediante el Código y Pruebas}{19}{}%
+\contentsline {subsubsection}{\numberline {1.6.7}Planificación y Control}{19}{}%
+\contentsline {subsubsection}{\numberline {1.6.8}Ventajas y desventajas}{19}{}%
+\contentsline {subsubsection}{\numberline {1.6.9}Aplicación en Proyectos de Inteligencia Artificial}{20}{}%
+\contentsline {subsection}{\numberline {1.7}Crystal}{20}{}%
+\contentsline {subsubsection}{\numberline {1.7.1}Fundamentos e Historia}{20}{}%
+\contentsline {subsubsection}{\numberline {1.7.2}Estructura de Trabajo}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.3}Roles involucrados}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.4}Artefactos/documentos utilizados:}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.5}Procesos o actividades a realizar:}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.6}Cómo realizan sus gestiones: Comunicación Osmótica}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.7}Planificación y Control}{21}{}%
+\contentsline {subsubsection}{\numberline {1.7.8}Ventajas y desventajas}{22}{}%
+\contentsline {subsubsection}{\numberline {1.7.9}Aplicación en Proyectos de Inteligencia Artificial}{22}{}%
+\contentsline {subsection}{\numberline {1.8}Kanban}{22}{}%
+\contentsline {subsubsection}{\numberline {1.8.1}Fundamentos e Historia}{22}{}%
+\contentsline {subsubsection}{\numberline {1.8.2}Estructura de Trabajo}{23}{}%
+\contentsline {subsubsection}{\numberline {1.8.3}Roles involucrados}{23}{}%
+\contentsline {subsubsection}{\numberline {1.8.4}Artefactos/documentos utilizados:}{24}{}%
+\contentsline {subsubsection}{\numberline {1.8.5}Procesos o actividades a realizar:}{24}{}%
+\contentsline {subsubsection}{\numberline {1.8.6}Cómo realizan sus gestiones: Gestión del Flujo y Límites WIP}{24}{}%
+\contentsline {subsubsection}{\numberline {1.8.7}Planificación y Control}{24}{}%
+\contentsline {subsubsection}{\numberline {1.8.8}Ventajas y desventajas}{24}{}%
+\contentsline {subsubsection}{\numberline {1.8.9}Aplicación en Proyectos de Inteligencia Artificial}{25}{}%
+\contentsline {subsection}{\numberline {1.9}Lean (Software Development)}{25}{}%
+\contentsline {subsubsection}{\numberline {1.9.1}Fundamentos e Historia}{25}{}%
+\contentsline {subsubsection}{\numberline {1.9.2}Estructura de Trabajo}{26}{}%
+\contentsline {subsubsection}{\numberline {1.9.3}Roles involucrados}{26}{}%
+\contentsline {subsubsection}{\numberline {1.9.4}Artefactos/documentos utilizados:}{26}{}%
+\contentsline {subsubsection}{\numberline {1.9.5}Procesos o actividades a realizar:}{26}{}%
+\contentsline {subsubsection}{\numberline {1.9.6}Cómo realizan sus gestiones: Amplificando el Aprendizaje}{26}{}%
+\contentsline {subsubsection}{\numberline {1.9.7}Planificación y Control}{27}{}%
+\contentsline {subsubsection}{\numberline {1.9.8}Ventajas y desventajas}{27}{}%
+\contentsline {subsubsection}{\numberline {1.9.9}Aplicación en Proyectos de Inteligencia Artificial}{27}{}%
+\contentsline {section}{\numberline {2}Bibliografía}{28}{}%

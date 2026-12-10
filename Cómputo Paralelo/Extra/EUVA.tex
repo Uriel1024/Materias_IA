@@ -1,0 +1,180 @@
+\documentclass[12pt,a4paper]{article}
+
+% Codificación e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% Márgenes y tipografía
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Matemáticas y tablas
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+% Código fuente
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Hipervínculos
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Configuración de listings para C
+\definecolor{codebg}{rgb}{0.96,0.96,0.97}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.10,0.30,0.65}
+\definecolor{codegreen}{rgb}{0.15,0.50,0.20}
+
+\lstdefinestyle{cstyle}{
+	backgroundcolor=\color{codebg},
+	commentstyle=\color{codegreen}\itshape,
+	keywordstyle=\color{codeblue}\bfseries,
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{red!60!black},
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	captionpos=b,
+	keepspaces=true,
+	numbers=left,
+	numbersep=6pt,
+	showspaces=false,
+	showstringspaces=false,
+	tabsize=4,
+	frame=single,
+	rulecolor=\color{black!20}
+}
+
+\begin{document}
+	
+	% Encabezado académico
+	\begin{center}
+		{\Large \textbf{Instituto Politécnico Nacional}}\\[0.15cm]
+		{\large Escuela Superior de Cómputo (ESCOM)}\\[0.15cm]
+		{\normalsize Ingeniería en Inteligencia Artificial --- Cómputo Paralelo}\\[0.4cm]
+		\rule{\linewidth}{0.8pt}\\[0.25cm]
+		{\LARGE \textbf{E18. Análisis y Diseño de Algoritmos Paralelos:\\Paralelización de Merge Sort bajo el Paradigma Divide y Vencerás}}\\[0.2cm]
+		\rule{\linewidth}{0.8pt}\\[0.35cm]
+		\textbf{Alumno:} Eduardo Uriel Velázquez Arrieta \quad | \quad \textbf{Profesor:} José Alfredo Jiménez Benítez\\[0.1cm]
+		\textbf{Fecha:} 30 de noviembre de 2026
+	\end{center}
+	
+	\vspace{0.3cm}
+	
+	\section{Introducción y Fundamento Teórico}
+	
+	El paradigma algorítmico \textbf{Divide y Vencerás} (\textit{Divide and Conquer}) constituye una de las estructuras más naturales para la transición del cómputo secuencial al paralelo. Su funcionamiento consiste en tres etapas:
+	\begin{enumerate}
+		\item \textbf{Dividir:} Particionar el problema original de tamaño $n$ en subproblemas más pequeños e independientes entre sí.
+		\item \textbf{Vencer:} Resolver recursivamente cada subproblema hasta alcanzar un caso base trivial.
+		\item \textbf{Combinar:} Integrar las soluciones parciales para construir la solución global.
+	\end{enumerate}
+	
+	Dado que los subproblemas generados operan sobre regiones disjuntas de memoria, no existen dependencias de datos entre ramas hermanas del árbol de recursión. Esto permite mapear cada llamada recursiva a una unidad de ejecución concurrente (hilos o tareas), reduciendo drásticamente el tiempo de respuesta (\textit{wall-clock time}) en arquitecturas multinúcleo.
+	
+	\section{Análisis del Algoritmo: De Secuencial a Paralelo}
+	
+	Para este estudio se seleccionó el algoritmo de ordenamiento por mezcla (\textbf{Merge Sort}), cuya complejidad temporal asintótica en su versión secuencial es $\Theta(n \log n)$ y su complejidad espacial auxiliar es $\Theta(n)$.
+	
+	\subsection{Diseño de la Paralelización con OpenMP}
+	En lugar de crear hilos de forma estática, se empleó el modelo basado en tareas dinámicas (\texttt{\#pragma omp task}) de OpenMP sobre memoria compartida, incorporando tres mecanismos críticos de ingeniería paralela:
+	
+	\begin{itemize}
+		\item \textbf{Control de granularidad mediante umbral (\texttt{THRESHOLD = 1024}):} Generar tareas en los niveles inferiores del árbol de recursión introduce una sobrecarga (\textit{overhead}) de planificación superior al costo de ordenar unos pocos elementos. Cuando $n \le 1024$, el algoritmo conmuta automáticamente a la versión secuencial.
+		\item \textbf{Barrera de sincronización (\texttt{\#pragma omp taskwait}):} La fase de mezcla (\texttt{merge}) requiere que ambas mitades estén completamente ordenadas antes de combinarlas. La directiva \texttt{taskwait} garantiza consistencia de datos sin bloquear todo el equipo de hilos.
+		\item \textbf{Región paralela única (\texttt{\#pragma omp single}):} Un único hilo inicia la raíz de la recursión mientras los $11$ hilos restantes (en un entorno de $12$ hilos lógicos) consumen tareas dinámicamente desde la cola de trabajo.
+	\end{itemize}
+	
+	\section{Implementación en Lenguaje C}
+	
+	El programa fue compilado con \texttt{gcc -O2 -Wall -fopenmp} y evaluado empleando el reloj monotónico de alta resolución \texttt{CLOCK\_MONOTONIC} de \texttt{<time.h>}, asegurando que ambas versiones ordenaran copias idénticas de arreglos generados pseudoaleatoriamente.
+	
+	\begin{lstlisting}[style=cstyle, caption={Implementación comparativa secuencial vs. paralela con OpenMP.}]
+		#include <omp.h>
+		#include <stdio.h>
+		#include <stdlib.h>
+		#include <string.h>
+		#include <time.h>
+		
+		#define THRESHOLD 1024
+		
+		void merge(int *arr, int *temp, int left, int mid, int right) {
+			int i = left, j = mid + 1, k = left;
+			while (i <= mid && j <= right)
+			temp[k++] = (arr[i] <= arr[j]) ? arr[i++] : arr[j++];
+			while (i <= mid) temp[k++] = arr[i++];
+			while (j <= right) temp[k++] = arr[j++];
+			for (i = left; i <= right; i++) arr[i] = temp[i];
+		}
+		
+		void merge_sort_seq(int *arr, int *temp, int left, int right) {
+			if (left >= right) return;
+			int mid = left + (right - left) / 2;
+			merge_sort_seq(arr, temp, left, mid);
+			merge_sort_seq(arr, temp, mid + 1, right);
+			merge(arr, temp, left, mid, right);
+		}
+		
+		void merge_sort_parallel(int *arr, int *temp, int left, int right) {
+			if (left >= right) return;
+			if ((right - left + 1) <= THRESHOLD) {
+				merge_sort_seq(arr, temp, left, right);
+				return;
+			}
+			int mid = left + (right - left) / 2;
+			
+			#pragma omp task shared(arr, temp) if ((right - left) > THRESHOLD)
+			merge_sort_parallel(arr, temp, left, mid);
+			
+			#pragma omp task shared(arr, temp) if ((right - left) > THRESHOLD)
+			merge_sort_parallel(arr, temp, mid + 1, right);
+			
+			#pragma omp taskwait
+			merge(arr, temp, left, mid, right);
+		}
+	\end{lstlisting}
+	
+	\section{Resultados Experimentales y Comparativa}
+	
+	Las pruebas se ejecutaron en un procesador con \textbf{12 hilos disponibles en OpenMP}, evaluando cinco tamaños de entrada desde $10^4$ hasta $10^7$ elementos enteros de 32 bits. La Tabla~\ref{tab:resultados} resume los tiempos obtenidos, el ahorro absoluto y porcentual, así como la aceleración (\textit{Speedup} $S_p = T_{\text{seq}} / T_{\text{par}}$) y la eficiencia paralela ($E_p = S_p / p$ con $p = 12$).
+	
+	\begin{table}[h!]
+		\centering
+		\caption{Comparativa de rendimiento entre ejecución secuencial y paralela (12 hilos OpenMP).}
+		\label{tab:resultados}
+		\vspace{0.15cm}
+		\begin{tabular}{rrrrrrr}
+			\toprule
+			\textbf{Elementos ($n$)} & \textbf{Seq (s)} & \textbf{Par (s)} & \textbf{Ahorro (s)} & \textbf{Ahorro (\%)} & \textbf{Speedup ($S_{12}$)} & \textbf{Eficiencia ($E_{12}$)} \\
+			\midrule
+			$10\,000$      & $0.002139$ & $0.002186$ & $-0.000047$ & $-2.18\%$  & $0.98\times$ & $8.17\%$  \\
+			$100\,000$     & $0.022053$ & $0.005205$ & $0.016848$  & $76.40\%$  & $4.24\times$ & $35.33\%$ \\
+			$1\,000\,000$  & $0.161357$ & $0.033494$ & $0.127863$  & $79.24\%$  & $4.82\times$ & $40.17\%$ \\
+			$5\,000\,000$  & $0.897867$ & $0.181675$ & $0.716192$  & $79.77\%$  & $4.94\times$ & $41.17\%$ \\
+			$10\,000\,000$ & $1.866921$ & $0.352711$ & $1.514210$  & $81.11\%$  & $5.29\times$ & $44.08\%$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\section{Discusión: ¿Por qué es Superior la Ejecución Paralela?}
+	
+	A partir de la evidencia empírica recolectada, se extraen las siguientes conclusiones técnicas sobre las ventajas y límites del cómputo paralelo:
+	
+	\begin{enumerate}
+		\item \textbf{Reducción drástica del tiempo de respuesta en cargas reales:} Para $n = 10\,000\,000$ elementos, la ejecución secuencial requiere $1.866921\text{ s}$, mientras que la versión paralela completa la misma tarea en $0.352711\text{ s}$. Esto representa un ahorro neto de \textbf{$1.514210\text{ s}$ ($81.11\%$ menos tiempo)}, multiplicando la velocidad efectiva por un factor de \textbf{$5.29\times$}.
+		
+		\item \textbf{Aprovechamiento real del hardware moderno:} Un algoritmo secuencial está confinado a un único núcleo de ejecución, dejando inactivo más del $90\%$ de la capacidad de cómputo de un procesador de $12$ hilos. La paralelización distribuye el árbol de recursión entre múltiples unidades aritmético-lógicas y cachés L1/L2 privadas, incrementando el \textit{throughput} global del sistema.
+		
+		\item \textbf{Importancia de la granularidad y el punto de equilibrio:} En el caso de $n = 10\,000$, la versión paralela resulta ligeramente más lenta ($0.002186\text{ s}$ frente a $0.002139\text{ s}$, $-2.18\%$). Este fenómeno demuestra que existe un umbral mínimo de carga computacional necesario para amortizar el costo de inicialización del \textit{pool} de hilos, creación de descriptores de tareas y sincronización. A partir de $n = 100\,000$, la carga útil supera ampliamente dicho \textit{overhead} y el ahorro se estabiliza entre el $76\%$ y el $81\%$.
+		
+		\item \textbf{Cota teórica por la Ley de Amdahl:} Aunque se dispone de $12$ hilos, el \textit{speedup} máximo alcanzado es de $5.29\times$ (eficiencia del $44.08\%$). Esto responde directamente a la \textbf{Ley de Amdahl}:
+		\begin{equation}
+			S(p) = \frac{1}{(1 - f) + \frac{f}{p}}
+		\end{equation}
+		En nuestra implementación, la función \texttt{merge()} se ejecuta de forma secuencial en cada nivel de retorno; en particular, la última mezcla de $n$ elementos ocurre en un solo hilo mientras los otros $11$ permanecen ociosos, además de la saturación del ancho de banda de memoria RAM al copiar bloques masivos entre \texttt{arr} y \texttt{temp}. Aun con esa fracción secuencial, el paradigma paralelo demuestra ser indispensable para procesar grandes volúmenes de datos en tiempos competitivos.
+	\end{enumerate}
+	
+\end{document}

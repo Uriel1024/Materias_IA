@@ -1,0 +1,801 @@
+% !TeX spellcheck = es_ES
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\newcommand{\hrules}{\rule{\linewidth}{0.5mm}}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushleft}
+				\includegraphics[width=\textwidth]{logo_ipn.png}
+			\end{flushleft}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.5\textwidth}
+			\centering
+			{\scshape\Large Instituto Politécnico Nacional} \\[0.3cm]
+			{\scshape\large Escuela Superior de Cómputo}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushright}
+				\includegraphics[width=\textwidth]{logo_escom.png}
+			\end{flushright}
+		\end{minipage}
+		
+		\vspace{1.5cm}
+		
+		{\large\textbf{Ingeniería en Inteligencia Artificial}} \\[1.5cm]
+		
+		{\Large\textbf{Ingeniería de Software para Sistemas Inteligentes}} \\[2cm]
+		
+		\hrules
+		\vspace{0.4cm}
+		{\huge\bfseries Investigación de Metodologías de Desarrollo} \\[0.4cm]
+		\hrules
+		\vspace{2.5cm}
+		
+		% --- INFORMACIÓN PERSONAL ---
+		\begin{minipage}{0.8\textwidth}
+			\begin{flushleft} \large
+				\textbf{Profesor:} \\
+				Ivan Eduardo Blanco  Almazan\\[1cm]
+				
+				\textbf{Alumno:} \\
+				Velázquez Arrieta Eduardo Uriel
+			\end{flushleft}
+		\end{minipage}
+		
+		\vfill
+		
+		{\large Fecha de entrega: 4 de Septiembre  2026}
+		
+	\end{titlepage}
+	
+	\newpage
+	\tableofcontents % Índice de contenido
+	\vspace{1cm}
+	\listoffigures    % Índice de imágenes
+	\newpage
+	
+	\section{Desarrollo}
+	
+	\subsection{JIT}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Nació en Japón en la década de 1950 dentro de Toyota (Sistema de Producción Toyota o TPS), impulsado por Taiichi Ohno y Kiichiro Toyoda. Originalmente buscaba competir con la producción en masa occidental eliminando el almacenamiento innecesario. En los 2000, Mary y Tom Poppendieck lo adaptaron al desarrollo de software (Lean Software Development). \\ 
+		\item {Objetivo principal: } \\
+		Producir y entregar exactamente lo que se necesita, en la cantidad requerida y en el momento exacto en que el usuario o el sistema lo demanda, eliminando cualquier tipo de desperdicio (muda). \\
+		
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Sistema Pull (Arrastre): El trabajo no se empuja a la siguiente fase hasta que esta lo solicita.} \\
+			\item {Jidoka: Calidad en el origen. Si hay un error, el proceso se detiene inmediatamente.} \\
+			\item {Kaizen: Mejora continua en pequeños incrementos.} \\
+			\item{Eliminación de desperdicios: Reducir código no utilizado, funcionalidades innecesarias o tiempos de espera.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Flujo de trabajo continuo, procesamiento en lotes pequeños, alta flexibilidad ante los cambios y toma de decisiones descentralizada.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			No sigue un ciclo de vida en cascada tradicional. Se basa en un ciclo iterativo:} \\ 
+		\begin{enumerate}
+			\item{Mapeo del flujo de valor.} \\ 
+			\item{Establecimiento del sistema visual (Kanban).} \\
+			\item{Implementación del sistema Pull.} \\
+			\item{Estabilización de la carga de trabajo.} \\
+			\item{Optimización continua.} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Dueño del Producto / Cliente:} \\ 
+		Define qué aporta valor real. \\ 
+		\item{Equipo de Desarrollo: } \\
+		Multidisciplinario, autoorganizado, responsable del flujo completo. \\  
+		\item{Facilitador (Lean Coach / Scrum Master):} \\ 
+		Ayuda a remover bloqueos y asegura la correcta aplicación de los principios.	\\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Tableros Kanban (para visualización), Mapa de Flujo de Valor (VSM), Gráficos de Flujo Acumulado (CFD) y documentos de resolución de problemas A3.	 
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Reuniones diarias de sincronización enfocadas en cuellos de botella, retrospectivas para análisis de mejora (Kaizen), y despliegue/integración continua (CI/CD). \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Mediante Gestión Visual}
+	El equipo entero debe poder ver en qué estado está cada tarea de un vistazo. Las decisiones técnicas se toman en el último momento responsable, cuando se tiene la mayor cantidad de información. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Es diferida y bajo demanda. No se detallan requerimientos con meses de anticipación. Las tareas se documentan y diseñan justo a tiempo para ser programadas, evitando que el trabajo cambie o se vuelva obsoleto antes de escribir el código.	 
+		
+		\item{Seguimiento y control: } 
+		Se gestiona limitando el Trabajo en Progreso (WIP). Se utilizan métricas de flujo como el Lead Time (tiempo desde que se pide algo hasta que se entrega) y el Cycle Time (tiempo que toma programarlo una vez que se empezó). 
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Alta eficiencia de recursos, adaptación casi inmediata a cambios del mercado, reducción masiva de código/esfuerzo inútil, rápida detección de errores. \\ 
+		\item{Desventajas:} \\ 
+		Altamente vulnerable a cuellos de botella inesperados, requiere una disciplina de equipo muy alta, y fallas en la cadena de herramientas (ej. servidores caídos) paralizan todo.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		En entornos de alta incertidumbre técnica, equipos de mantenimiento de software, arquitecturas en la nube basadas en microservicios, y cuando se cuenta con pipelines robustos de automatización (DevOps). \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		En proyectos con requerimientos legales o de seguridad inmutables desde el inicio, equipos sin experiencia trabajando juntos, o infraestructuras donde los tiempos de compilación o validación toman días. 
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	Los principios JIT son altamente compatibles con los entornos de Machine Learning y el ecosistema de herramientas de datos (como Python, OpenCV, PostgreSQL). \\ 
+	
+	\begin{enumerate}
+		\item{\textbf{Pipelines de Datos (ETL) Just-In-Time:} En sistemas de pronóstico (como modelos predictivos del clima apoyados en Scikit-Learn), en lugar de almacenar petabytes de datos históricos sin procesar, se implementan consultas automatizadas para extraer, limpiar y transformar las métricas ambientales estrictamente en el momento en que el modelo necesita reentrenarse.} 
+		\item{\textbf{Anotación y Clasificación de Imágenes:} En flujos de trabajo de visión artificial, el etiquetado manual de imágenes es costoso. Se puede aplicar JIT implementando un modelo de aprendizaje activo (Active Learning), donde el sistema extrae características y solicita anotación humana solo para las imágenes donde el clasificador (ej. Random Forest) tiene alta incertidumbre.}
+		\item{\textbf{Inferencia Dinámica (MLOps):} En lugar de tener modelos pesados consumiendo recursos constantemente en un servidor, los pesos del modelo se cargan en memoria y se ejecutan justo a tiempo cuando llega una solicitud a través de la API, optimizando la gestión de recursos de bases de datos y cómputo.}
+	\end{enumerate}
+	
+	% ==========================================
+	% MÉTRICA V3
+	% ==========================================
+	\subsection{Métrica V3}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Desarrollada por el Ministerio de Administraciones Públicas (MAP) de España. Su primera versión surgió en 1989 y la versión 3 fue liberada en 2001 para estandarizar el software en la administración estatal. \\ 
+		\item {Objetivo principal: } \\
+		Proporcionar a las organizaciones un instrumento útil para la sistematización de las actividades que dan soporte al ciclo de vida del software, asegurando el control y la calidad de los desarrollos. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Estandarización: Procedimientos homogéneos para todos los proyectos.} \\
+			\item {Orientación al usuario: Asegurar que el sistema cumple los requisitos reales.} \\
+			\item {Calidad y control: Puntos de control rigurosos entre cada fase de desarrollo.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Es una metodología tradicional pesada (predictiva), altamente estructurada, con un fuerte enfoque en la documentación exhaustiva y estructurada por interfaces, aunque admite enfoques orientados a objetos.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			Divide el ciclo de vida en procesos principales:} \\ 
+		\begin{enumerate}
+			\item{Planificación de Sistemas de Información (PSI).} \\ 
+			\item{Estudio de Viabilidad del Sistema (EVS).} \\
+			\item{Análisis del Sistema de Información (ASI).} \\
+			\item{Diseño del Sistema de Información (DSI).} \\
+			\item{Construcción del Sistema de Información (CSI).} \\
+			\item{Implantación y Aceptación del Sistema (IAS).} \\
+			\item{Mantenimiento del Sistema de Información (MSI).} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Directivo / Comité de Dirección:} Toma decisiones de viabilidad. \\ 
+		\item{Jefe de Proyecto:} Responsable del control y seguimiento. \\  
+		\item{Analistas y Diseñadores:} Modelado de datos y procesos. \\
+		\item{Programadores y Especialistas de Pruebas:} Implementación técnica. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Catálogos de requisitos, Diagramas de Entidad-Relación, Modelos de Casos de Uso, Plan de Pruebas, Manuales de Usuario, y Documentos de Aceptación.
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Recopilación formal de requisitos, modelado conceptual y físico de bases de datos, codificación bajo estándares estrictos y pruebas de regresión documentadas. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Mediante Hitos y Entregables Formales}
+	La gestión se basa en la aprobación de documentos al final de cada fase. No se puede avanzar a la siguiente etapa sin la validación (firma) de la etapa anterior. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Es detallada, predictiva y anticipada. Se define todo el alcance, cronograma y presupuesto al inicio (Gantt, PERT/CPM). 	 
+		\item{Seguimiento y control: } 
+		A través de revisiones periódicas frente al cronograma original. Se realizan auditorías de calidad de los entregables y gestión estricta del cambio.
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Excelente para estandarizar procesos en grandes corporaciones, alta certidumbre documental y claridad en responsabilidades formales. \\ 
+		\item{Desventajas:} \\ 
+		Demasiada burocracia, inflexibilidad ante cambios, y puede tardar mucho tiempo en entregar software funcional al usuario.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		En licitaciones gubernamentales, sistemas bancarios rígidos o proyectos donde las normativas de seguridad exigen una trazabilidad documental perfecta. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		En startups, proyectos de innovación, o desarrollo de productos donde los requerimientos cambian constantemente.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Data Warehouse a Nivel Gubernamental:} Si se construye un Data Warehouse en PostgreSQL para analizar el consumo de agua en la CDMX con financiamiento público o bajo escrutinio gubernamental, Métrica v3 ayudaría a estructurar exhaustivamente el diseño de la base de datos (ETL, esquemas de estrella), documentar las normativas de privacidad y establecer hitos de auditoría formal antes de conectar herramientas de visualización.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% PRINCE2
+	% ==========================================
+	\subsection{PRINCE2}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		PRINCE2 (PRojects IN Controlled Environments) fue creado en 1989 por la CCTA del gobierno del Reino Unido, derivado del estándar PROMPT II. Es actualmente mantenido por AXELOS. \\ 
+		\item {Objetivo principal: } \\
+		Garantizar que los proyectos se entreguen a tiempo, dentro del presupuesto y con los beneficios esperados, enfocándose fuertemente en la justificación comercial a lo largo de todo el ciclo. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Justificación comercial continua.} \\
+			\item {Aprender de la experiencia (lecciones aprendidas).} \\
+			\item {Roles y responsabilidades definidos.} \\
+			\item {Gestión por fases y gestión por excepción.} \\
+			\item {Enfoque en los productos (entregables).} \\
+			\item {Adaptación al entorno del proyecto.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Es un marco de gestión de proyectos (no propiamente de desarrollo de software). Separa fuertemente la capa de dirección estratégica de la capa de ejecución técnica.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			El marco define procesos gerenciales clave:} \\ 
+		\begin{enumerate}
+			\item{Puesta en marcha del proyecto (SU).} \\ 
+			\item{Dirección del proyecto (DP).} \\
+			\item{Inicio del proyecto (IP).} \\
+			\item{Control de una fase (CS).} \\
+			\item{Gestión de la entrega de productos (MP).} \\
+			\item{Gestión de los límites de fase (SB).} \\
+			\item{Cierre del proyecto (CP).} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Junta del Proyecto (Project Board):} Representa el negocio, el usuario y el proveedor. \\ 
+		\item{Project Manager:} Gestiona el día a día. \\  
+		\item{Team Manager:} Supervisa técnicamente la creación de los productos. \\
+		\item{Garantía del Proyecto (Project Assurance):} Verifica independientemente que el proyecto sea viable. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Business Case (Caso de Negocio), Project Initiation Documentation (PID), Registros de Riesgos, Logs de Problemas y Descripciones de Producto.
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Evaluación continua de la rentabilidad del proyecto, delegación de autoridad mediante tolerancias y autorización formal de cada paquete de trabajo. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Gestión por Excepción}
+	El Project Manager tiene autonomía mientras se mantenga dentro de las tolerancias de tiempo, costo y alcance. Solo si prevé salirse de esos márgenes, eleva el problema a la Junta del Proyecto. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Planes de proyecto a alto nivel, y planes de fase muy detallados (product-based planning) enfocados en qué se va a entregar en lugar de cómo se va a hacer.
+		\item{Seguimiento y control: } 
+		Informes de progreso regulares (Highlight Reports) y puntos de revisión duros al final de cada fase (End Stage Reports).
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Evita que proyectos inviables sigan gastando recursos, excelente control de riesgos, claridad absoluta en quién toma qué decisiones. \\ 
+		\item{Desventajas:} \\ 
+		Su enfoque administrativo puede resultar pesado si no se adapta (tailoring) correctamente, enfocándose más en gestionar que en construir.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Proyectos a gran escala, integraciones corporativas interdepartamentales, y entornos donde los patrocinadores financieros requieren alto control. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		Proyectos muy pequeños, de investigación pura, o cuando la agilidad de ejecución es el único factor crítico.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Implementaciones en Instituciones Financieras:} Al preparar el despliegue de soluciones tecnológicas para el área de recursos humanos o análisis de riesgos en dependencias como el Banco de México, PRINCE2 garantiza que el sistema justificará la inversión y que se manejarán correctamente los riesgos de seguridad y cumplimiento legal en cada etapa.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% SSADM
+	% ==========================================
+	\subsection{SSADM (Structured Systems Analysis and Design Method)}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Creado en el Reino Unido a principios de la década de 1980 por la Agencia Central de Informática y Telecomunicaciones (CCTA) como estándar para el análisis y diseño de bases de datos y sistemas de información en el gobierno. \\ 
+		\item {Objetivo principal: } \\
+		Desarrollar sistemas de información de alta calidad, robustos y bien documentados, separando el modelo lógico del entorno físico de implementación. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Enfoque en tres dimensiones: Estructura de Datos (qué almacena), Flujo de Datos (cómo se mueve) y Comportamiento de Entidades (cómo cambia con el tiempo).} \\
+			\item {Fuerte separación del diseño lógico del físico.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Altamente dependiente de modelos de diagrama (DFD, Modelado Lógico de Datos LDM). Es una metodología en cascada, prescriptiva y rígida.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			Consta de módulos y etapas rigurosas:} \\ 
+		\begin{enumerate}
+			\item{Estudio de Viabilidad.} \\ 
+			\item{Investigación del Entorno Actual.} \\
+			\item{Opciones del Sistema de Negocios.} \\
+			\item{Definición de Requisitos.} \\
+			\item{Opciones Técnicas del Sistema.} \\
+			\item{Diseño Lógico de Datos.} \\
+			\item{Diseño Físico.} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Analista de Sistemas:} Principal ejecutor del modelado lógico. \\ 
+		\item{Diseñador Técnico:} Traduce la lógica a esquemas físicos. \\  
+		\item{Usuario del Negocio:} Proveedor de conocimiento del proceso actual. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Diagramas de Flujo de Datos (DFD), Diagramas de Entidad-Relación Lógicos (LDM) y Modelos del Ciclo de Vida de las Entidades (ELH).
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Entrevistas profundas para mapear procesos as-is, normalización de bases de datos hasta 3FN, y conversión detallada de requerimientos lógicos a hardware específico. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Mediante Transición Documental}
+	La salida formal de una etapa es la entrada obligatoria de la siguiente, sin solapamientos. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Secuencial y basada fuertemente en el análisis profundo antes de iniciar cualquier desarrollo de código.
+		\item{Seguimiento y control: } 
+		Auditorías técnicas para asegurar que el diseño físico final responde 1-a-1 al modelo lógico aprobado.
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Produce diseños de bases de datos extremadamente eficientes y correctos, ideal para migración de sistemas heredados. \\ 
+		\item{Desventajas:} \\ 
+		Es lentísimo; el sistema del negocio puede cambiar antes de que termine el análisis. Genera una avalancha de documentación y no es ágil.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Modernización de grandes sistemas de bases de datos centrales (mainframes) donde no hay margen de error en la estructura de la información. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		En el 99\% del desarrollo de software moderno enfocado en web, móvil o metodologías iterativas ágiles.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Estructuración de Datos Heredados:} Antes de poder aplicar algoritmos de Machine Learning, muchas instituciones tienen bases de datos antiguas y desordenadas. SSADM puede usarse para realizar el análisis de flujos y normalizar relacionalmente estos datos históricos (ej. migrando a PostgreSQL) y garantizar que la información esté limpia y estructurada antes de usar herramientas como Pandas o Numpy para extracción de características.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% SCRUM
+	% ==========================================
+	\subsection{SCRUM}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Inspirado en el artículo de 1986 "The New New Product Development Game" de Takeuchi y Nonaka. Fue formalizado como metodología de software en 1995 por Ken Schwaber y Jeff Sutherland. \\ 
+		\item {Objetivo principal: } \\
+		Desarrollar y mantener productos complejos mediante la entrega iterativa e incremental de valor máximo en el menor tiempo posible. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Transparencia, Inspección y Adaptación (Pilares Empíricos).} \\
+			\item {Autoorganización del equipo.} \\
+			\item {Colaboración constante y priorización basada en valor.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Marco de trabajo ágil ligero, estructurado en ciclos cortos (Sprints) que fomentan el feedback rápido.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			El desarrollo se divide en iteraciones llamadas \textit{Sprints} (1 a 4 semanas):} \\ 
+		\begin{enumerate}
+			\item{Sprint Planning (Planificación del Sprint).} \\ 
+			\item{Daily Scrum (Sincronización diaria).} \\
+			\item{Desarrollo del Sprint.} \\
+			\item{Sprint Review (Revisión de lo construido con stakeholders).} \\
+			\item{Sprint Retrospective (Mejora continua del equipo).} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Product Owner:} Dueño de la visión del producto; gestiona la pila de requisitos (Backlog). \\ 
+		\item{Scrum Master:} Líder servicial; elimina impedimentos y vela por las reglas del marco. \\  
+		\item{Developers (Equipo de Desarrollo):} Equipo técnico que construye el incremento funcional. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Product Backlog (lista total de requerimientos), Sprint Backlog (tareas de la iteración actual) y el Incremento de Producto (software funcionando).
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Refinamiento del Backlog, estimación relativa de tareas (ej. Planning Poker), reuniones diarias de 15 minutos, y demostraciones periódicas de código funcionando. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Empirismo}
+	Las decisiones se toman basándose en lo que ya se ha construido y probado, adaptando el rumbo del proyecto en cada Sprint según el feedback real de los usuarios. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Adaptativa. Se prioriza el Backlog constantemente, planeando a detalle solo el Sprint inmediato.
+		\item{Seguimiento y control: } 
+		A través del "Definition of Done" (Criterios de Terminado) y gráficos como el Burndown Chart para ver el avance durante la iteración.
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Flexibilidad total ante cambios, entrega de valor temprano, alta motivación del equipo, visibilidad continua del progreso real. \\ 
+		\item{Desventajas:} \\ 
+		Si el equipo no es maduro o el Product Owner no sabe priorizar, el proyecto fracasa. Propensión a reuniones mal gestionadas que consumen tiempo (falsa agilidad).
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Desarrollo de software innovador, plataformas web o móviles, y entornos donde el cliente aún no tiene claro el producto final. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		Sistemas críticos de vida o muerte (Life-critical systems) donde todo debe estar diseñado milimétricamente desde el día 1, o proyectos con un alcance y diseño 100\% predefinido e inamovible.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Clasificación de Productos Agrícolas:} Para construir un clasificador visual (con OpenCV y Scikit-Learn), Scrum permite iterar rápidamente. En el Sprint 1 el equipo puede entregar un extractor de características básico; en el Sprint 2 aplicar un modelo Random Forest inicial; y en iteraciones posteriores refinar la precisión con base en los resultados observados, adaptándose a los desafíos de los datos de entrenamiento presentados en las Sprint Reviews.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% XP
+	% ==========================================
+	\subsection{XP (eXtreme Programming)}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Creada por Kent Beck en 1996 durante el proyecto Chrysler Comprehensive Compensation System. \\ 
+		\item {Objetivo principal: } \\
+		Mejorar la calidad del software y la capacidad de respuesta a los cambiantes requisitos del cliente llevando las mejores prácticas de ingeniería de software a niveles "extremos". \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Simplicidad (hacer la cosa más simple que funcione).} \\
+			\item {Comunicación estrecha (cara a cara y con el código).} \\
+			\item {Retroalimentación continua a nivel técnico y de negocio.} \\
+			\item {Coraje para refactorizar código y decir la verdad.} \\
+			\item {Respeto entre todos los miembros.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Es una metodología ágil pero enfocada estrictamente en la excelencia técnica y las prácticas de programación directa, más que en la gestión.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			Flujo continuo e iterativo orientado al código:} \\ 
+		\begin{enumerate}
+			\item{Exploración (escribir historias de usuario).} \\ 
+			\item{Planificación del juego (Release Planning).} \\
+			\item{Iteraciones (Desarrollo guiado por pruebas - TDD).} \\
+			\item{Puesta en producción.} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Cliente (on-site customer):} Disponible todo el tiempo para resolver dudas. \\ 
+		\item{Programadores:} Escriben código, pruebas, y refactorizan en parejas. \\  
+		\item{Tester:} Ayuda al cliente a escribir las pruebas de aceptación. \\
+		\item{Coach:} Mentor que guía en las prácticas técnicas de XP. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Tarjetas CRC (Clase-Responsabilidad-Colaborador), Historias de Usuario, Código fuente (es el documento principal), y Suite de Pruebas Unitarias.
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Pair Programming (Programación en parejas), Test-Driven Development (TDD), Integración Continua, Refactorización, y Propiedad Colectiva del Código. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Mediante el Código y Pruebas}
+	El estado real del proyecto se mide por la cantidad de pruebas automatizadas que pasan exitosamente. No hay documentación de diseño pesada; el diseño emerge. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		"El juego de la planificación" (Planning Game) vincula estimaciones de los programadores con las prioridades de negocio del cliente iteración tras iteración.
+		\item{Seguimiento y control: } 
+		Pruebas de aceptación automatizadas y el ritmo constante de despliegue a producción (Continuous Delivery).
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Código de altísima calidad con poquísimos bugs; excelente mantenimiento; el código siempre hace exactamente lo que el cliente necesita en el momento. \\ 
+		\item{Desventajas:} \\ 
+		Requiere programadores senior o muy disciplinados. Tener al cliente a tiempo completo en el sitio a menudo es financieramente inviable.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Equipos pequeños de desarrollo de software in-house o productos donde los fallos del código cuestan mucho dinero pero los requerimientos cambian diariamente. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		Equipos distribuidos en múltiples zonas horarias o proyectos gigantes donde la arquitectura necesita integrarse con hardware físico lento de probar.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Modelos Predictivos Algorítmicos:} Al codificar modelos matemáticos de predicción del clima con regresión lineal y múltiple en Python usando Scikit-Learn, aplicar XP mediante \textit{Pair Programming} ayuda a revisar en tiempo real el álgebra y lógica del modelo estadístico, mientras que \textit{Test-Driven Development (TDD)} asegura que los tensores de datos tengan siempre las dimensiones correctas antes de pasarlos por el modelo.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% CRYSTAL
+	% ==========================================
+	\subsection{Crystal}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Desarrollada por Alistair Cockburn a mediados de la década de 1990 en IBM. Cockburn analizó múltiples proyectos exitosos y concluyó que el factor determinante no era la metodología, sino las habilidades de comunicación del equipo. \\ 
+		\item {Objetivo principal: } \\
+		Proveer una familia de metodologías ("Crystal Clear", "Crystal Yellow", "Orange", etc.) que escalan según el tamaño del equipo y la criticidad del proyecto, centrando todo en el factor humano. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Las personas, la interacción y las habilidades importan más que los procesos o las herramientas.} \\
+			\item {Entregas frecuentes de software funcional.} \\
+			\item {Mejora reflectiva constante (Reflective Improvement).} \\
+			\item {Comunicación osmótica (estar todos en el mismo entorno absorbiendo información).} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Es la familia de metodologías ágiles más ligera y menos estricta ("peso mosca"). No dicta técnicas de programación (como XP) ni ceremonias estrictas (como Scrum).
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			Flujo iterativo muy libre, típicamente compuesto de:} \\ 
+		\begin{enumerate}
+			\item{Chartering (Formación de equipo y visión inicial).} \\ 
+			\item{Ciclos de entrega (Delivery cycles de 1 a 3 meses).} \\
+			\item{Talleres de reflexión iterativa.} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Patrocinador Ejecutivo (Executive Sponsor).} \\ 
+		\item{Diseñador principal / Programador.} \\  
+		\item{Usuario Experto.} \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Los mínimos necesarios. Dependiendo de la familia (ej. Crystal Clear), basta con un diseño borrador, código funcionando, y notas de pruebas de usuario.
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Colocación del equipo en el mismo espacio (co-location), talleres periódicos de calibración metodológica, y priorización de la seguridad psicológica del equipo. \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Comunicación Osmótica}
+	Se gestiona propiciando que el equipo trabaje en una misma habitación. Los problemas se resuelven girando la silla y hablando directamente, sin intermediarios ni tickets complejos. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Basada en incrementos, donde el equipo decide las herramientas (ej. usar Arch Linux, Bash, Git, C++) orgánicamente según sus habilidades.
+		\item{Seguimiento y control: } 
+		A través del acceso fácil y directo de los usuarios expertos al software en desarrollo, garantizando el alineamiento.
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Cero burocracia, altísima adaptabilidad a las fortalezas técnicas específicas del equipo, moral muy alta. \\ 
+		\item{Desventajas:} \\ 
+		Falta de una estructura rígida que guíe a equipos inexpertos. Escalar "comunicación osmótica" a equipos remotos es muy difícil.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Equipos pequeños (Crystal Clear = hasta 6 u 8 personas) de programadores competentes que trabajan en la misma oficina. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		Equipos distribuidos globalmente, proyectos offshore masivos o de criticidad de vida humana (que requerirían Crystal Sapphire/Diamond, que son más pesados).
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Investigación y Desarrollo Universitario (Trabajo Terminal):} Al proponer y crear un Modelo de Lenguaje Local (LLM) de bajos recursos diseñado para enseñar comandos de terminal Linux, un equipo de estudiantes/investigadores se beneficia enormemente de \textit{Crystal Clear}. La cercanía física y técnica en el laboratorio permite integrar rápidamente configuraciones de entorno, resolver dependencias de herramientas en Linux (como Docker) y probar la eficiencia de las respuestas de IA sin la carga burocrática de metodologías formales.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% KANBAN
+	% ==========================================
+	\subsection{Kanban}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Originado también en el TPS de Toyota, el método Kanban moderno para el trabajo del conocimiento fue formulado por David J. Anderson alrededor del año 2007, basándose en la teoría de restricciones. \\ 
+		\item {Objetivo principal: } \\
+		Gestionar, optimizar y mejorar continuamente el flujo de servicios y entrega de valor, partiendo exactamente desde donde la organización se encuentra actualmente. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Visualizar el flujo de trabajo.} \\
+			\item {Limitar el Trabajo en Progreso (WIP).} \\
+			\item {Gestionar el flujo y optimizar los tiempos.} \\
+			\item {Hacer las políticas del proceso explícitas.} \\
+			\item {Implementar ciclos de retroalimentación (Feedback loops).} \\
+			\item {Mejorar colaborativamente y evolucionar experimentalmente.} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Es una aproximación de "cambio evolutivo". No requiere cambios de roles ni estructuras revolucionarias desde el día uno. Flujo continuo de tareas (Pull system).
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			No hay \textit{Sprints} o fases temporales fijas. Es un sistema de flujo continuo que atraviesa columnas en un tablero:} \\ 
+		\begin{enumerate}
+			\item{Backlog (Por Hacer).} \\ 
+			\item{Análisis / Refinamiento.} \\
+			\item{En progreso / Desarrollo.} \\
+			\item{Pruebas / Code Review.} \\
+			\item{Desplegado (Done).} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Roles Actuales:} Kanban respeta los roles existentes. Opcionalmente pueden surgir roles como Service Delivery Manager (gestor del flujo) o Service Request Manager. \\
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Tablero Kanban (físico o digital en herramientas visuales) y Gráficos de Flujo Acumulativo (CFD) y Tiempo de Ciclo (Control Charts).
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Reuniones diarias frente al tablero "caminando el tablero" de derecha a izquierda para desbloquear tareas, y reuniones periódicas de revisión del flujo (Flow Review). \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Gestión del Flujo y Límites WIP}
+	La gestión se centra en identificar dónde se acumula el trabajo. Si la columna de pruebas alcanza su límite WIP (ej. máximo 3 tareas), los desarrolladores dejan de programar y ayudan a probar. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		Bajo demanda (Just in Time). Cuando una ranura WIP se libera, se "tira" de la tarea más prioritaria de la columna anterior.
+		\item{Seguimiento y control: } 
+		Cuantitativo a través del \textit{Lead Time} (Tiempo total) y \textit{Cycle Time} (Tiempo de trabajo activo).
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Minimiza la resistencia al cambio, expone inmediatamente los cuellos de botella del equipo, maximiza la eficiencia y fluidez de entrega. \\ 
+		\item{Desventajas:} \\ 
+		No provee reglas sobre cómo estructurar el software ni estimar tiempos a largo plazo. Un tablero mal diseñado puede crear caos.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Equipos de soporte, mantenimiento técnico, DevOps, y entornos con alto volumen de solicitudes no predecibles. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		Proyectos con fechas de entrega inamovibles (deadlines rígidos) masivos que requieren sincronizar muchísimos componentes al mismo tiempo.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Mantenimiento y MLOps:} Para el mantenimiento continuo de consultas de bases de datos complejas o actualización de parámetros en pipelines de datos, Kanban es ideal. El equipo visualiza las tareas de limpieza de datos, extracción y validación de features, controlando el WIP para evitar que un científico de datos inicie el entrenamiento de múltiples modelos pesados al mismo tiempo saturando los recursos de hardware compartidos.} 
+	\end{enumerate}
+	
+	% ==========================================
+	% LEAN
+	% ==========================================
+	\subsection{Lean (Software Development)}
+	
+	\subsubsection{Fundamentos e Historia}
+	\begin{itemize}
+		\item {Origen e historia: } \\ 
+		Traducido del Lean Manufacturing por Mary y Tom Poppendieck en 2003 mediante su libro "Lean Software Development: An Agile Toolkit". \\ 
+		\item {Objetivo principal: } \\
+		Optimizar todo el ecosistema de entrega de software centrándose implacablemente en el valor para el cliente mediante la eliminación de cualquier actividad que no aporte dicho valor. \\
+		\item {Principios fundamentales: } \\
+		\begin{itemize} 
+			\item {Eliminar desperdicio (waste/muda).} \\
+			\item {Amplificar el aprendizaje.} \\
+			\item {Decidir lo más tarde posible (postergación comprometida).} \\
+			\item {Entregar lo más rápido posible.} \\
+			\item {Empoderar al equipo.} \\
+			\item {Construir integridad en el diseño (calidad integrada).} \\
+			\item {Ver el todo (optimización global vs local).} \\
+		\end{itemize}
+		\item{Características:} \\ 
+		Más que una metodología procedimental, es un marco mental (mindset) aplicable sobre Scrum o Kanban para pulir la eficiencia de ingeniería y la arquitectura.
+		\\
+	\end{itemize}
+	
+	\subsubsection{Estructura de Trabajo}
+	\begin{itemize}
+		\item {Fases o etapas: \\
+			Flujo guiado por el mapa de la cadena de valor (Value Stream Map):} \\ 
+		\begin{enumerate}
+			\item{Definición de Valor.} \\ 
+			\item{Mapeo de la cadena de valor.} \\
+			\item{Creación de Flujo continuo.} \\
+			\item{Establecimiento de arrastre (Pull).} \\
+			\item{Búsqueda de la perfección.} \\
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsubsection{Roles involucrados}
+	\begin{itemize}
+		\item{Líder Técnico / Arquitecto:} Visión global del sistema. \\ 
+		\item{Equipo Multidisciplinario:} Desarrolladores responsables del flujo de extremo a extremo. \\  
+	\end{itemize}	
+	
+	\subsubsection{Artefactos/documentos utilizados:}
+	Mapas de Flujo de Valor (Value Stream Mapping), métricas de desperdicio (tiempos de espera, código parcialmente terminado).
+	
+	\subsubsection{Procesos o actividades a realizar:}	
+	Refactorización profunda, automatización extrema de pruebas (Test Automation) y despliegue rápido. Eliminación de características de "por si acaso" (YAGNI - You Aren't Gonna Need It). \\ 
+	
+	\subsubsection{Cómo realizan sus gestiones: Amplificando el Aprendizaje}
+	Se gestiona mediante experimentación rápida. En lugar de especular sobre arquitecturas complejas, se construyen prototipos mínimos viables, se exponen al usuario, se aprende de su uso y luego se ajusta el desarrollo. \\ 
+	
+	\subsubsection{Planificación y Control}
+	\begin{itemize}
+		\item{Planificación: }
+		"Decidir lo más tarde posible" asegura que se planea con hechos y no con conjeturas. 
+		\item{Seguimiento y control: } 
+		Se mide la velocidad de entrega (Time to Market) y el nivel de defectos. El control está en manos del equipo técnico empoderado.
+	\end{itemize}
+	
+	\subsubsection{Ventajas y desventajas}
+	\begin{itemize}
+		\item{Ventajas: } \\ 
+		Reducción radical de tiempos de comercialización y costos estructurales, alta calidad técnica y equipos altamente motivados y respetados. \\ 
+		\item{Desventajas:} \\ 
+		Exige un nivel altísimo de madurez de ingeniería. Si no se apoya en automatización tecnológica fuerte (DevOps), los principios se quedan solo en filosofía.
+		\\
+		\item{Cuándo conviene utilizarla:} \\ 
+		Startups tecnológicas, empresas de productos de software (SaaS) escalables, y entornos de innovación con competencia feroz. \\ 
+		\item{Cuándo NO conviene utilizarla:} \\
+		En organizaciones tradicionales jerárquicas donde la micro-gestión es la norma, ya que el choque cultural destruirá la iniciativa.
+	\end{itemize}
+	
+	\subsubsection{Aplicación en Proyectos de Inteligencia Artificial} 
+	\begin{enumerate}
+		\item{\textbf{Prototipado en Procesamiento de Lenguaje Natural (NLP):} Al desarrollar un pipeline de NLP integrado, el principio Lean de "Eliminar Desperdicios" evita que el equipo invierta meses construyendo arquitecturas masivas desde cero. En su lugar, se "Amplifica el Aprendizaje" creando rápidamente un flujo mínimo utilizando bibliotecas probadas como spaCy, entregando resultados de extracción de entidades inmediatamente y decidiendo escalar o cambiar de arquitectura (decidir lo más tarde posible) únicamente cuando el uso real del sistema lo exige.} 
+	\end{enumerate}
+	
+	\newpage
+	\section{Bibliografía}
+	\begin{itemize}
+		\item Sommerville, I. (2015). \textit{Ingeniería de Software} (10ma ed.). Pearson.
+		\item Pressman, R. S. (2010). \textit{Ingeniería del software: un enfoque práctico} (7ma ed.). McGraw-Hill.
+		\item Schwaber, K., \& Sutherland, J. (2020). \textit{La Guía de Scrum}. Scrum.org.
+		\item Beck, K. (1999). \textit{Extreme Programming Explained: Embrace Change}. Addison-Wesley.
+		\item Anderson, D. J. (2010). \textit{Kanban: Successful Evolutionary Change for Your Technology Business}. Blue Hole Press.
+		\item Cockburn, A. (2004). \textit{Crystal Clear: A Human-Powered Methodology for Small Teams}. Addison-Wesley.
+		\item Poppendieck, M., \& Poppendieck, T. (2003). \textit{Lean Software Development: An Agile Toolkit}. Addison-Wesley.
+		\item Ministerio de Administraciones Públicas (MAP) (2001). \textit{Metodología Métrica Versión 3}. Gobierno de España.
+		\item AXELOS (2017). \textit{Managing Successful Projects with PRINCE2}. TSO.
+	\end{itemize}
+	
+\end{document}

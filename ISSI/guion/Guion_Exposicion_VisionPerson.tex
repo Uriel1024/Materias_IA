@@ -1,0 +1,418 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\tcbuselibrary{breakable,skins}
+
+% Paleta de colores institucional y por expositor
+\definecolor{ipnguinda}{HTML}{6C1D45}
+\definecolor{azulSistema}{HTML}{1E3A5F}
+\definecolor{grisFondo}{HTML}{F0FDF4}
+\definecolor{grisBorde}{HTML}{86EFAC}
+\definecolor{verdeIndicacion}{HTML}{166534}
+
+\definecolor{colorChema}{HTML}{1D4ED8}    % Azul - José María García García
+\definecolor{colorAranza}{HTML}{7C2D12}   % Guinda/Terracota - Aranza Paulina Labra García
+\definecolor{colorAlberto}{HTML}{6D28D9}  % Violeta - Alberto Millán López
+\definecolor{colorUriel}{HTML}{047857}    % Verde esmeralda - Eduardo Uriel Velázquez Arrieta
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=azulSistema,
+    urlcolor=azulSistema,
+    pdftitle={Guion de Exposición y Demostración - VisionPerson},
+    pdfauthor={Equipo 3 - 6BV1 - ESCOM IPN}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{azulSistema}{\textbf{VisionPerson} --- Guion de exposición y demostración (20 min)}}
+\rhead{\small\textcolor{gray}{ESCOM $\cdot$ IPN $\cdot$ Equipo 3 (6BV1)}}
+\cfoot{\thepage}
+
+% Entorno reutilizable para cada intervención / diapositiva
+\newtcolorbox{intervencion}[4]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=#1,
+    colbacktitle=#1,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#2 \hfill \normalfont\small [#3]},
+    boxrule=0.9pt,
+    arc=3pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt,
+    before skip=8pt,
+    after skip=8pt,
+    attach boxed title to top left={yshift=-2mm,xshift=4mm},
+    boxed title style={arc=2pt,boxrule=0pt},
+    overlay unbroken and first={},
+    #4
+}
+
+% Recuadro verde operativo (no se lee en voz alta)
+\newtcolorbox{accionbox}{
+    colback=grisFondo,
+    colframe=grisBorde,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    before skip=2pt,
+    after skip=6pt
+}
+
+\begin{document}
+
+% ==================== ENCABEZADO ====================
+\begin{center}
+    {\Large\bfseries\textcolor{ipnguinda}{Instituto Politécnico Nacional}}\\[2pt]
+    {\large\bfseries Escuela Superior de Cómputo (ESCOM)}\\[4pt]
+    {\normalsize Ingeniería en Inteligencia Artificial $\cdot$ Ingeniería de Software para Sistemas Inteligentes}\\[10pt]
+    \rule{\textwidth}{1.2pt}\\[8pt]
+    {\LARGE\bfseries\textcolor{azulSistema}{VisionPerson}}\\[4pt]
+    {\large\bfseries Guion de exposición y demostración del proyecto final}\\[4pt]
+    {\normalsize Detección, conteo y seguimiento de personas (16 diapositivas + demo en vivo $\cdot$ 20:00 min)}\\[6pt]
+    \rule{\textwidth}{1.2pt}
+\end{center}
+
+\vspace{4pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \textbf{Equipo:} & Equipo 3 $\cdot$ Grupo 6BV1 $\cdot$ Diciembre de 2026 \\
+    \textbf{Integrantes:} & José María García García, Aranza Paulina Labra García, Alberto Millán López, Eduardo Uriel Velázquez Arrieta \\
+    \textbf{Profesor:} & Iván Eduardo Blanco Almazán \\
+    \textbf{Fuentes:} & Presentación \textit{VisionPerson} (16 diapositivas y notas), \texttt{Guion\_Exposicion\_VisionPerson.docx}, documentación técnica, documento de pruebas y evidencias del proyecto. \\
+\end{tabularx}
+
+\vspace{8pt}
+
+% ==================== PLAN DE GRABACIÓN ====================
+\section*{1. Plan de grabación y distribución de tiempos (20:00 min)}
+
+\noindent
+\textbf{Duración objetivo:} 20 minutos. Las indicaciones en recuadro verde son operativas y \textbf{no se leen en voz alta}; el resto del texto corresponde al guion hablado. \textbf{José María} comparte la presentación en pantalla completa, realiza la demostración de la aplicación en funcionamiento en el navegador y regresa la pantalla a la diapositiva 16 para el cierre de \textbf{Eduardo Uriel}.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}>{\raggedright\arraybackslash}p{4.6cm}c>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tiempo} & \textbf{Presentador} & \textbf{Diapositivas} & \textbf{Tema} & \textbf{Notas operativas} \\
+\midrule
+00:00--01:20 & García García José María & 1--2 & Apertura & Comparte diapositivas en pantalla completa. \\
+01:20--06:20 & Labra García Aranza Paulina & 3--7 & Contexto y metodología & Problema, propuesta, objetivos, incrementos y análisis. \\
+06:20--11:20 & Millán López Alberto & 8--11 & Arquitectura e IA & Capas, \texttt{VisionModel}, flujo/tracker y 3 modalidades. \\
+11:20--15:20 & Velázquez Arrieta Eduardo Uriel & 12--14 & Validación y pruebas & 47 casos, COCO val2017 y hallazgos de mejora. \\
+15:20--19:00 & García García José María & 15 & Demostración & Cambia al navegador (\texttt{localhost}) para las 3 demos. \\
+19:00--20:00 & Velázquez Arrieta Eduardo Uriel & 16 & Conclusiones & Regresa a la diapositiva 16 para cierre y despedida. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{2. Control previo y logística de grabación}
+\begin{accionbox}
+\small
+\textcolor{verdeIndicacion}{\textbf{Checklist antes de iniciar la grabación:}}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+    \item Servidor local iniciado (\texttt{./run.sh} o \texttt{python run.py}) y aplicación accesible en el navegador (\url{http://127.0.0.1:8000}).
+    \item Imagen de ejemplo y video corto de muestra listos (más un video procesado de respaldo y evidencias previas).
+    \item Permisos de captura de pantalla/pestaña y grabación comprobados; notificaciones en modo \textit{No molestar} y sin código ni ventanas personales visibles.
+    \item Transiciones entre presentadores ensayadas (pausa breve de 1 s al ceder la palabra para evitar cortes de micrófono).
+    \item Ensayo completo cronometrado para respetar los 20 minutos.
+\end{itemize}
+\end{accionbox}
+
+\newpage
+
+% ==================== BLOQUE 1: JOSÉ MARÍA (DIAPOSITIVAS 1-2) ====================
+\section*{Bloque 1: Apertura (00:00 -- 01:20) --- García García José María}
+
+\begin{intervencion}{colorChema}{Diapositiva 1. Portada --- José María}{00:00 -- 00:45 (45 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Compartir la presentación en pantalla completa. Presentarse, mencionar la materia, el producto (aplicación local para imágenes, video y fuentes en vivo) y el nombre de los integrantes del equipo.
+\end{accionbox}
+
+Buenas tardes. Somos el equipo número tres de la unidad de aprendizaje de Ingeniería de Software para Sistemas Inteligentes, de la carrera de Ingeniería en Inteligencia Artificial de la Escuela Superior de Cómputo.
+
+Nuestro proyecto final se titula \textbf{VisionPerson}, un sistema web local de detección, conteo y seguimiento de personas mediante técnicas de visión por computadora e inteligencia artificial.
+
+El equipo está conformado por Eduardo Uriel Velázquez Arrieta, Alberto Millán López, Aranza Paulina Labra García y un servidor, José María García García.
+
+Durante esta presentación explicaremos el proceso de ingeniería de software que seguimos, la integración del modelo de inteligencia artificial y los resultados obtenidos durante la validación.
+\end{intervencion}
+
+\begin{intervencion}{colorChema}{Diapositiva 2. Contenido de la presentación --- José María}{00:45 -- 01:20 (35 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 2 (agenda). Señalar brevemente las cinco secciones y dar paso a Aranza.
+\end{accionbox}
+
+Organizamos nuestra exposición en cinco secciones. Primero explicaremos la problemática identificada, nuestra propuesta de solución y los objetivos del sistema. Después abordaremos la metodología de desarrollo, el análisis y diseño, así como la arquitectura y los componentes de inteligencia artificial.
+
+Finalmente, presentaremos los resultados de las pruebas, realizaremos una demostración corta del sistema en funcionamiento y compartiremos las conclusiones del proyecto.
+
+Para comenzar con el contexto de VisionPerson, le cedo la palabra a mi compañera Aranza.
+\end{intervencion}
+
+% ==================== BLOQUE 2: ARANZA (DIAPOSITIVAS 3-7) ====================
+\section*{Bloque 2: Contexto, objetivos y metodología (01:20 -- 06:20) --- Labra García Aranza Paulina}
+
+\begin{intervencion}{colorAranza}{Diapositiva 3. El problema: medir la ocupación de espacios --- Aranza}{01:20 -- 02:20 (1 min)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 3; explicar los tres métodos de izquierda a derecha (Conteo manual, Sensores de paso, Video sin análisis) y mencionar alternativas del estado del arte (sensores, analítica comercial y servicios en la nube).
+\end{accionbox}
+
+Actualmente, conocer la cantidad de personas presentes en un espacio es una necesidad en diferentes contextos, como establecimientos comerciales, escuelas, oficinas, sistemas de transporte y eventos públicos.
+
+Esta información permite gestionar aforos, distribuir recursos, identificar aglomeraciones y analizar cómo varía la ocupación de un lugar. Sin embargo, los métodos tradicionales presentan limitaciones. El conteo manual requiere supervisión constante, es vulnerable a errores y no genera estadísticas automáticamente. Los sensores de paso registran entradas y salidas, pero no describen la ocupación visual dentro del espacio. Por otro lado, las cámaras de videovigilancia producen grandes cantidades de información visual que requiere revisión manual para obtener datos cuantitativos.
+
+Si bien existen alternativas de analítica comercial y servicios en la nube, suelen implicar costos o el envío de imágenes a terceros. A partir de esta problemática identificamos la oportunidad de automatizar la detección y el conteo de personas localmente mediante visión por computadora, aprovechando imágenes y video que pueden estar disponibles.
+\end{intervencion}
+
+\begin{intervencion}{colorAranza}{Diapositiva 4. VisionPerson: una solución local y accesible --- Aranza}{02:20 -- 03:20 (1 min)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 4. Señalar \textit{Imágenes}, \textit{Videos} y \textit{Tiempo real}; después explicar claramente qué queda fuera del alcance.
+\end{accionbox}
+
+Nuestra propuesta de solución es \textbf{VisionPerson}, una aplicación web que reúne tres modalidades de análisis en una interfaz local y accesible.
+
+La primera corresponde al procesamiento de \textbf{imágenes}. El usuario puede cargar una imagen propia o seleccionar un ejemplo, y el sistema devuelve una imagen anotada con cajas delimitadoras, el conteo, los niveles de confianza y la descarga del resultado.
+
+La segunda permite procesar \textbf{videos} completos en segundo plano, generar estadísticas de ocupación, una línea de tiempo y realizar el seguimiento de personas mediante identificadores. Finalmente, la tercera modalidad permite analizar fuentes en \textbf{tiempo real}, como una cámara web, captura de pantalla, cámara del servidor o una transmisión IP, con la posibilidad de grabar la sesión.
+
+Una característica importante es que todo el procesamiento se realiza de forma local, sin depender de un servicio en la nube. Dentro del alcance del proyecto no contemplamos reconocimiento facial, identificación personal ni almacenamiento histórico en una base de datos: los identificadores únicamente distinguen personas durante una misma sesión.
+\end{intervencion}
+
+\begin{intervencion}{colorAranza}{Diapositiva 5. Objetivo general y objetivos específicos --- Aranza}{03:20 -- 04:15 (55 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 5. Mostrar el objetivo general y luego explicar los tres bloques de objetivos específicos (\textit{Detección}, \textit{Seguimiento} y \textit{Software}).
+\end{accionbox}
+
+El objetivo general de VisionPerson consiste en desarrollar un sistema web capaz de detectar, contar y seguir personas en imágenes, videos y transmisiones en tiempo real mediante un modelo de visión por computadora, operando de forma local.
+
+Para alcanzar este objetivo, establecimos objetivos específicos en tres áreas. La primera fue la \textbf{detección}: integrar \texttt{VisionModel} y generar resultados anotados visualmente mediante cajas delimitadoras.
+
+La segunda fue el \textbf{seguimiento}, es decir, registrar identificadores temporales, conteos y estadísticas por cuadro. La tercera se enfocó en el desarrollo de \textbf{software}: construir la interfaz web, la API y los mecanismos de validación de requisitos para obtener salidas verificables.
+
+De esta manera, el proyecto combina el componente de inteligencia artificial con los elementos necesarios para construir un sistema funcional y evaluable.
+\end{intervencion}
+
+\begin{intervencion}{colorAranza}{Diapositiva 6. Desarrollo incremental en cuatro etapas --- Aranza}{04:15 -- 05:15 (1 min)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 6. Recorrer los cuatro incrementos en el diagrama de izquierda a derecha (\texttt{INC\_1} a \texttt{INC\_4}).
+\end{accionbox}
+
+Dado que los requerimientos principales eran conocidos desde el inicio, seleccionamos el \textbf{modelo de proceso incremental}. Esta metodología permite construir el software en cuatro entregas funcionales, incorporando capacidades progresivamente y validando cada incremento antes de integrarlo con los anteriores.
+
+En el primer incremento (\texttt{INC\_1}) desarrollamos la detección en imágenes, la interfaz inicial y los servicios base de la API. Durante el segundo (\texttt{INC\_2}) incorporamos el procesamiento de videos, las estadísticas y el seguimiento de personas.
+
+El tercer incremento (\texttt{INC\_3}) se enfocó en la detección en tiempo real y la grabación de sesiones. Finalmente, en el cuarto (\texttt{INC\_4}) integramos nuestro modelo propio \texttt{VisionModel}, el mecanismo de seguimiento \texttt{PersonTracker} y la evaluación cuantitativa del modelo.
+
+En cada etapa realizamos actividades de planeación, análisis, diseño, implementación, integración y validación, lo que nos permitió organizar el trabajo y atender problemas de manera temprana.
+\end{intervencion}
+
+\begin{intervencion}{colorAranza}{Diapositiva 7. Requerimientos, factibilidad y calidad --- Aranza}{05:15 -- 06:20 (1 min 5 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 7. Explicar los bloques de requerimientos, factibilidad/riesgos y referencias normativas; cerrar con la trazabilidad y dar paso a Alberto.
+\end{accionbox}
+
+Como parte del proceso de ingeniería de software, partimos del actor usuario para realizar el análisis y la especificación de requerimientos de VisionPerson. Los clasificamos en requerimientos funcionales (\texttt{RF}), no funcionales (\texttt{RNF}), restricciones técnicas (\texttt{RT}) y reglas de negocio (\texttt{RN}), cada uno con su identificador único.
+
+También realizamos estudios de factibilidad técnica, operativa y económica, además de la calendarización del proyecto mediante diagramas Gantt y PERT. En el análisis de riesgos consideramos aspectos como el rendimiento en CPU, la compatibilidad de códecs y formatos de video, y las dependencias entre sistemas operativos.
+
+Tomamos como referencia las normas ISO/IEC/IEEE \textbf{29148} para requisitos, \textbf{25010} para calidad del software, \textbf{29119-3} para documentación de pruebas y \textbf{12207} para el ciclo de vida; empleadas como guía metodológica y no como certificación formal. Estas referencias nos permitieron mantener trazabilidad completa desde el actor y los casos de uso hasta los requerimientos y los casos de prueba.
+
+A continuación, mi compañero Alberto explicará la arquitectura del sistema y sus componentes de inteligencia artificial.
+\end{intervencion}
+
+% ==================== BLOQUE 3: ALBERTO (DIAPOSITIVAS 8-11) ====================
+\section*{Bloque 3: Arquitectura, IA e implementación (06:20 -- 11:20) --- Millán López Alberto}
+
+\begin{intervencion}{colorAlberto}{Diapositiva 8. Arquitectura cliente-servidor en capas --- Alberto}{06:20 -- 07:35 (1 min 15 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 8. Señalar las cuatro capas de izquierda a derecha (\textit{Presentación}, \textit{Aplicación}, \textit{Servicios}, \textit{IA}); explicar la distinción entre REST y WebSocket/MJPEG.
+\end{accionbox}
+
+Para construir VisionPerson implementamos una arquitectura cliente-servidor organizada en cuatro capas, con el fin de separar responsabilidades entre la interfaz, la lógica de servicio y el motor de inteligencia artificial.
+
+La capa de \textbf{Presentación} está desarrollada con HTML, CSS y JavaScript; permite la interacción en el navegador y muestra los resultados. La capa de \textbf{Aplicación} utiliza \textbf{FastAPI y Uvicorn} para recibir solicitudes, validar parámetros y orquestar las operaciones. Después, la capa de \textbf{Servicios} integra \texttt{PersonDetector} y \textbf{OpenCV} para procesar imágenes, videos y preparar las salidas. Finalmente, la capa de \textbf{IA} contiene a \texttt{VisionModel} y \texttt{PersonTracker}.
+
+Para imágenes, trabajos de video, consultas de estado y descargas empleamos una API \textbf{REST}, mientras que para el análisis en tiempo real utilizamos \textbf{WebSocket} y transmisiones \textbf{MJPEG} según la fuente de video.
+
+Un punto importante es que el servidor comparte una única instancia del modelo entre las sesiones, evitando cargar múltiples copias en memoria. No se implementó una base de datos histórica y los archivos de salida se guardan localmente.
+\end{intervencion}
+
+\begin{intervencion}{colorAlberto}{Diapositiva 9. VisionModel, detector convolucional propio --- Alberto}{07:35 -- 09:05 (1 min 30 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 9. Recorrer \textit{Backbone}, \textit{Neck} y \textit{Head}; mencionar las cifras clave (3.14 M parámetros, 12.1 MB y COCO 2017 preentrenado).
+\end{accionbox}
+
+El componente central de inteligencia artificial es \texttt{VisionModel}, un detector de objetos de una sola etapa y sin anclas, implementado en \textbf{PyTorch}.
+
+Su arquitectura se organiza en tres partes. Primero, el \textbf{Backbone}, basado en \textbf{CSPDarknet} con bloques \textbf{C2f}, extrae mapas de características visuales a distintas resoluciones. Segundo, el \textbf{Neck} combina esas características mediante estructuras \textbf{FPN y PAN} para realizar fusión multiescala; esto resulta clave porque las personas pueden aparecer a diferentes distancias y tamaños dentro de una misma escena.
+
+Tercero, el \textbf{Head} es una cabeza desacoplada con \textit{Distribution Focal Loss} (DFL) que separa la predicción de cajas delimitadoras de la clasificación.
+
+El modelo cuenta con aproximadamente \textbf{3.14 millones de parámetros} y sus pesos ocupan alrededor de \textbf{12.1 megabytes}. Los pesos provienen de un entrenamiento previo sobre \textbf{Microsoft COCO 2017} y se entregan preentrenados, sin realizar entrenamiento dentro de la aplicación. Aunque la red reconoce cinco clases, VisionPerson filtra exclusivamente la clase \textbf{persona} para generar sus conteos y seguimiento.
+\end{intervencion}
+
+\begin{intervencion}{colorAlberto}{Diapositiva 10. Flujo de detección y seguimiento --- Alberto}{09:05 -- 10:25 (1 min 20 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 10. Recorrer los cinco bloques (\textit{Entrada} $\rightarrow$ \textit{LetterBox} $\rightarrow$ \textit{Inferencia} $\rightarrow$ \textit{NMS} $\rightarrow$ \textit{Seguimiento}) y explicar \texttt{PersonTracker}.
+\end{accionbox}
+
+El flujo de procesamiento inicia al recibir una imagen o un cuadro de video. En primer lugar, \textbf{LetterBox} ajusta el tamaño al requerido por el modelo, conserva la relación de aspecto mediante relleno y normaliza los valores de entrada.
+
+Después se ejecuta la \textbf{inferencia} con \texttt{VisionModel}, que predice cajas y puntuaciones de confianza. Como pueden surgir múltiples cajas superpuestas sobre una misma persona, aplicamos supresión de no máximos o \textbf{NMS} para filtrar predicciones duplicadas según su confianza y su índice de superposición IoU. Luego se filtra la clase persona y se reescalan las coordenadas a la imagen original.
+
+Para video y tiempo real entra en acción \texttt{PersonTracker}. Este componente empareja las detecciones entre cuadros consecutivos usando el IoU y la distancia entre centros de las cajas. Si aparece una persona nueva, le asigna un identificador secuencial; si un rastro deja de observarse durante \textbf{30 cuadros}, se elimina.
+
+Como limitación conocida, \texttt{PersonTracker} conserva una identidad puramente temporal ---sin reconocimiento facial--- y puede intercambiar identificadores cuando dos personas se cruzan u ocluyen.
+\end{intervencion}
+
+\begin{intervencion}{colorAlberto}{Diapositiva 11. Tres flujos de uso en una sola aplicación --- Alberto}{10:25 -- 11:20 (55 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 11. Señalar los tres flujos (\textit{Imagen}, \textit{Video}, \textit{Tiempo real}) y la barra de configuración compartida; dar paso a Eduardo Uriel.
+\end{accionbox}
+
+Estos componentes se integran en los tres flujos de uso de la aplicación web.
+
+En \textbf{Imagen}, la entrada se envía directamente al detector y se devuelve la imagen anotada, la tabla de detecciones y la opción de descarga. En \textbf{Video}, el archivo entra a una cola de trabajos asíncronos en segundo plano que reporta el progreso mientras genera las estadísticas, la línea de tiempo y el video anotado.
+
+En \textbf{Tiempo real}, tras otorgar permiso o conectar una fuente IP, los cuadros se transmiten y procesan mediante WebSocket o MJPEG con soporte para grabación de sesiones. En este modo, el cliente sincroniza el envío para evitar la acumulación de cuadros cuando el servidor está ocupado.
+
+Las tres modalidades comparten una configuración común de modelo, umbral mínimo de confianza y resolución de inferencia desde la misma interfaz.
+
+A continuación, mi compañero Eduardo presentará la validación y los resultados obtenidos en las pruebas.
+\end{intervencion}
+
+% ==================== BLOQUE 4: EDUARDO URIEL (DIAPOSITIVAS 12-14) ====================
+\section*{Bloque 4: Validación y pruebas (11:20 -- 15:20) --- Velázquez Arrieta Eduardo Uriel}
+
+\begin{intervencion}{colorUriel}{Diapositiva 12. 47 de 47 casos ejecutados --- Eduardo Uriel}{11:20 -- 12:40 (1 min 20 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 12. Señalar el \textbf{83.0\%}, las tres barras (\textit{Aprobados 39}, \textit{Fallidos 6}, \textit{Parciales 2}) y aclarar la diferencia entre cobertura de ejecución y cumplimiento total.
+\end{accionbox}
+
+Una vez integradas las funcionalidades, ejecutamos un plan de pruebas diseñado para VisionPerson que abarcó los casos \texttt{CP001} a \texttt{CP047}, incluyendo pruebas funcionales, unitarias, de integración, rendimiento, seguridad y validación del modelo.
+
+Cada caso definió su identificador, precondiciones, pasos, resultado esperado y resultado obtenido, manteniendo trazabilidad directa con los requerimientos \texttt{RF}, \texttt{RNF}, \texttt{RT} y \texttt{RN} definidos en el análisis.
+
+En total se diseñaron y ejecutaron \textbf{cuarenta y siete casos de prueba}, sin ningún caso omitido. De ellos, \textbf{treinta y nueve fueron aprobados}, \textbf{seis resultaron fallidos} y \textbf{dos se ejecutaron parcialmente}. Esto representa una cobertura de ejecución del \textbf{cien por ciento} sobre el plan y una tasa de aprobación del \textbf{ochenta y tres por ciento}.
+
+Es importante distinguir ambos indicadores: haber ejecutado el cien por ciento de los casos no equivale a satisfacer el cien por ciento de los requisitos, ya que la validación registró incidencias reales que impiden recomendar una liberación definitiva inmediata. Todos los resultados están respaldados por registros, capturas y archivos de evidencia.
+\end{intervencion}
+
+\begin{intervencion}{colorUriel}{Diapositiva 13. AP50 de 0.770 en COCO val2017 --- Eduardo Uriel}{12:40 -- 14:00 (1 min 20 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 13. Señalar \textbf{0.770 AP50}, \textbf{0.514 AP@[.50:.95]} y el criterio \texttt{RNF\_03: AP50 $\ge$ 0.70}.
+\end{accionbox}
+
+Además de las pruebas del sistema, evaluamos cuantitativamente a \texttt{VisionModel} sobre el conjunto oficial \textbf{COCO val2017}, compuesto por cinco mil imágenes de validación etiquetadas, aplicando el protocolo estándar de evaluación (\texttt{CP029}).
+
+La métrica \textit{Average Precision} resume el equilibrio entre precisión ---qué proporción de las detecciones corresponde a personas reales--- y \textit{recall} ---qué proporción de las personas reales fue localizada---.
+
+Con el umbral estándar IoU de cero punto cincuenta (\textbf{AP50}), el modelo obtuvo un valor de \textbf{0.770}, superando el criterio mínimo de \textbf{0.70} establecido en el requerimiento no funcional \texttt{RNF\_03}. En la métrica más exigente \textbf{AP@[.50:.95]}, que promedia distintos umbrales de superposición de cajas, alcanzó \textbf{0.514}.
+
+Estos resultados respaldan la calidad de detección del modelo aunque, desde luego, no implican precisión perfecta: observamos que el desempeño disminuye cuando las personas ocupan áreas pequeñas de la imagen, lo cual representa una clara oportunidad de mejora.
+\end{intervencion}
+
+\begin{intervencion}{colorUriel}{Diapositiva 14. Hallazgos y acciones de mejora --- Eduardo Uriel}{14:00 -- 15:20 (1 min 20 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 14. Recorrer las tres categorías (\textit{Validación de entradas}, \textit{Desempeño}, \textit{Cobertura parcial}), mencionar los identificadores de casos (\texttt{CP020, CP023, CP043, CP030, CP032, CP035, CP024, CP036}) y dar paso a José María.
+\end{accionbox}
+
+Las pruebas también permitieron identificar tres grupos concretos de hallazgos para el mantenimiento del sistema.
+
+El primero corresponde a la \textbf{validación de entradas}: detectamos fallos al recibir una imagen vacía de cero bytes (\texttt{CP020}), una configuración inválida por WebSocket (\texttt{CP023}) y un archivo con extensión incorrecta (\texttt{CP043}).
+
+El segundo grupo se relaciona con el \textbf{desempeño}: en determinadas condiciones de ejecución en CPU, la latencia de inferencia (\texttt{CP030}) y el consumo de memoria (\texttt{CP032}) superaron los límites establecidos, y se registró un fallo en una prueba de captura en vivo (\texttt{CP035}).
+
+Por último, en \textbf{cobertura parcial}, los casos \texttt{CP024} y \texttt{CP036} quedaron parcialmente verificados debido a que no se completó la validación con cámara física dedicada ni en el sistema operativo macOS.
+
+Estas incidencias aportan información valiosa: la acción recomendada antes de una liberación definitiva es corregir los defectos, optimizar el rendimiento y ejecutar pruebas de regresión sobre los casos afectados.
+
+A continuación, mi compañero José María realizará una demostración de las principales funcionalidades del sistema.
+\end{intervencion}
+
+% ==================== BLOQUE 5: JOSÉ MARÍA (DIAPOSITIVA 15 - DEMO) ====================
+\section*{Bloque 5: Demostración en vivo (15:20 -- 19:00) --- García García José María}
+
+\begin{intervencion}{colorChema}{Diapositiva 15. VisionPerson en funcionamiento (Intro) --- José María}{15:20 -- 15:35 (15 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Avanzar a la diapositiva 15. Cambiar la pantalla compartida al navegador en \url{http://127.0.0.1:8000} con el servidor iniciado. Evitar mostrar código o notificaciones.
+\end{accionbox}
+
+Ahora vamos a mostrar el funcionamiento de VisionPerson directamente desde su interfaz web en ejecución local. Como podemos observar, contamos con las tres modalidades de análisis y una barra de configuración compartida para seleccionar el modelo y ajustar el umbral mínimo de confianza y la resolución de inferencia.
+\end{intervencion}
+
+\begin{intervencion}{colorChema}{Demostración 1. Detección en una imagen --- José María}{15:35 -- 16:25 (50 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Abrir la pestaña \textbf{Imágenes}, seleccionar una imagen de ejemplo, ajustar la confianza si se desea, ejecutar la detección y mostrar las cajas, el conteo, la tabla de resultados y el botón de descarga.
+\end{accionbox}
+
+Comenzaremos con el procesamiento de una imagen. Seleccionamos uno de los ejemplos disponibles y ejecutamos su análisis. El sistema genera cajas delimitadoras sobre las personas detectadas y muestra el conteo total, así como el nivel de confianza de cada detección y el tiempo de inferencia.
+
+Si ajustamos el umbral de confianza, podemos modificar qué detecciones son consideradas válidas. Además, en la parte inferior se presenta la tabla con los detalles de cada caja y podemos descargar la imagen anotada para consultarla posteriormente.
+\end{intervencion}
+
+\begin{intervencion}{colorChema}{Demostración 2. Procesamiento de video y seguimiento --- José María}{16:25 -- 17:35 (1 min 10 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Abrir \textbf{Videos}, cargar un clip corto, activar seguimiento, iniciar el procesamiento y mostrar la barra de progreso. Al terminar, mostrar el video anotado, estadísticas, línea de tiempo y descarga. \textit{Si tarda, mostrar el video preprocesado de respaldo y aclararlo.}
+\end{accionbox}
+
+La segunda modalidad corresponde al análisis de video. Cargaremos un clip breve y activaremos la opción de seguimiento con \texttt{PersonTracker}. Durante el procesamiento podemos observar el avance de la operación, ya que el servidor analiza los cuadros en segundo plano.
+
+Al concluir, podemos reproducir el video anotado y consultar estadísticas como el número máximo de personas detectadas simultáneamente, el promedio de detecciones y la cantidad de identificadores registrados durante la sesión. También disponemos de una línea de tiempo que muestra las variaciones del conteo y podemos descargar el resultado. A diferencia de una imagen individual, esta modalidad permite revisar cómo cambia la ocupación a lo largo del video.
+\end{intervencion}
+
+\begin{intervencion}{colorChema}{Demostración 3. Captura en tiempo real y grabación --- José María}{17:35 -- 19:00 (1 min 25 s)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Abrir \textbf{Tiempo real}, iniciar captura de pantalla o fuente disponible, elegir una ventana/video con personas, habilitar seguimiento, mostrar conteo/FPS/latencia, iniciar una grabación breve, detenerla y mostrar la descarga si se genera. \textit{Si algo falla, reportar con honestidad lo observado sin afirmar que funcionó y usar evidencia previa si procede.} Al terminar, regresar la pantalla compartida a la \textbf{Diapositiva 16}.
+\end{accionbox}
+
+Finalmente, VisionPerson permite detectar personas sobre distintas fuentes de video en tiempo real. En esta demostración utilizaremos una captura de pantalla ---o la fuente disponible en el equipo--- sobre una escena con personas. Una vez iniciada la sesión, el sistema analiza los cuadros recibidos y presenta las detecciones conforme se generan.
+
+En pantalla podemos consultar en vivo el número de personas detectadas, la latencia de inferencia y los cuadros por segundo. Con la opción de seguimiento habilitada, se asignan identificadores temporales para distinguir los rastros durante la sesión. También podemos iniciar una grabación breve y detenerla para conservar el resultado del análisis.
+
+Con esta demostración mostramos las tres modalidades principales de VisionPerson y cómo el usuario interactúa con ellas desde una misma interfaz. Para finalizar, le regreso la palabra a mi compañero Eduardo.
+\end{intervencion}
+
+% ==================== BLOQUE 6: EDUARDO URIEL (DIAPOSITIVA 16) ====================
+\section*{Bloque 6: Conclusiones (19:00 -- 20:00) --- Velázquez Arrieta Eduardo Uriel}
+
+\begin{intervencion}{colorUriel}{Diapositiva 16. Un sistema funcional, medible y mejorable --- Eduardo Uriel}{19:00 -- 20:00 (1 min)}{}
+\begin{accionbox}
+\textcolor{verdeIndicacion}{\textbf{INDICACIÓN:}} Mostrar la \textbf{Diapositiva 16} en pantalla completa. Cerrar recordando la propuesta y contribuciones sin afirmar que todos los requisitos fueron satisfechos. Agradecer al profesor y al equipo, esperar 2 s en silencio y detener la grabación.
+\end{accionbox}
+
+Como conclusión, el desarrollo de VisionPerson nos permitió integrar conocimientos de ingeniería de software, visión por computadora e inteligencia artificial para construir un sistema funcional, medible y mejorable que reúne detección, conteo y seguimiento en una interfaz local.
+
+A lo largo del proyecto realizamos actividades de planeación, análisis de requerimientos, diseño, implementación y pruebas, manteniendo la trazabilidad entre las necesidades identificadas y las funcionalidades desarrolladas.
+
+La evaluación cuantitativa del modelo permitió comprobar el cumplimiento del objetivo de calidad de detección en COCO val2017. Aunque existen áreas de mejora pendientes en rendimiento, validación de entradas y compatibilidad antes de liberar el sistema de manera definitiva, las pruebas realizadas proporcionan una base clara para su mantenimiento.
+
+En trabajo futuro podrían incorporarse optimizaciones de inferencia, análisis histórico de ocupación y mejoras en el seguimiento ante cruces u oclusiones.
+
+Con esto concluimos la presentación de nuestro proyecto VisionPerson. A nombre de todo el equipo, agradecemos mucho su atención, profesor.
+\end{intervencion}
+
+\end{document}

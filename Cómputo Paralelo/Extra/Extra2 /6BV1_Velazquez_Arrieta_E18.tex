@@ -1,0 +1,204 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{muted}{HTML}{4A5568}
+
+\newcommand{\hrules}{\rule{\linewidth}{0.5mm}}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=primary,
+	urlcolor=accent,
+	pdftitle={E18. Programación de sistemas que utilizan cómputo paralelo y memoria distribuida}
+}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushleft}
+				\includegraphics[width=0.85\textwidth]{logo_ipn.png}
+			\end{flushleft}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.5\textwidth}
+			\centering
+			{\scshape\Large Instituto Politécnico Nacional} \\[0.3cm]
+			{\scshape\large Escuela Superior de Cómputo}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushright}
+				\includegraphics[width=0.85\textwidth]{logo_escom.png}
+			\end{flushright}
+		\end{minipage}
+		
+		\vspace{1.5cm}
+		
+		{\large\textbf{Ingeniería en Inteligencia Artificial}} \\[1.5cm]
+		
+		{\Large\textbf{Cómputo Paralelo}} \\[2cm]
+		
+		\hrules
+		\vspace{0.4cm}
+		{\huge\bfseries 
+			E18. Programación de sistemas que utilizan cómputo paralelo y memoria distribuida
+		} \\[0.4cm]
+		\hrules
+		\vspace{2.5cm}
+		
+		% --- INFORMACIÓN PERSONAL ---
+		\begin{minipage}{0.8\textwidth}
+			\begin{flushleft} \large
+				\textbf{Profesor:} \\
+				José Alfredo Jimenez Benitez  
+				\\[1cm]
+				Velázquez Arrieta Eduardo Uriel
+			\end{flushleft}
+		\end{minipage}
+		
+		\vfill
+		
+		{\large Fecha de entrega: 2 de Diciembre 2026}
+		
+	\end{titlepage}
+	
+	\begin{center}
+		{\LARGE\bfseries\color{primary} E18. Programación de sistemas que utilizan cómputo paralelo y memoria distribuida}\\[6pt]
+		{\normalsize\color{muted} Investigación, análisis técnico y ejemplos de aplicación}
+	\end{center}
+	
+	\vspace{4pt}
+	\hrule
+	\vspace{12pt}
+	
+	\section{¿Qué es un sistema distribuido?}
+	
+	Un \textbf{sistema distribuido} es un conjunto de nodos computacionales independientes (procesadores, servidores o máquinas) conectados mediante una red que se coordinan a través del paso de mensajes para resolver tareas y presentarse ante el usuario como un sistema coherente y unificado.
+	
+	A diferencia de un sistema monolítico o de memoria compartida centralizada, cada nodo en un sistema distribuido posee su propio entorno local de ejecución y memoria privada, sin depender de un reloj físico global ni de un espacio de direcciones único compartido por hardware.
+	
+	\subsection*{Propiedades fundamentales}
+	
+	\begin{itemize}
+		\item \textbf{Concurrencia y paralelismo:} Múltiples nodos ejecutan cálculos o atienden solicitudes de manera simultánea.
+		\item \textbf{Escalabilidad horizontal:} Agregar más nodos incrementa la capacidad de cómputo y almacenamiento sin depender exclusivamente de mejorar la capacidad vertical de un único equipo.
+		\item \textbf{Tolerancia a fallos parciales:} La caída de un nodo o de un enlace de red no detiene necesariamente el funcionamiento global del sistema cuando existen mecanismos de replicación, recuperación o reintentos.
+		\item \textbf{Ausencia de reloj global y memoria compartida física:} La sincronización entre procesos se gestiona mediante protocolos lógicos o barreras de comunicación, y todo intercambio de estado ocurre de forma explícita a través de la red.
+	\end{itemize}
+	
+	\section{¿Cómo se implementa la memoria distribuida?}
+	
+	En una arquitectura de \textbf{memoria distribuida}, cada nodo o proceso tiene acceso directo únicamente a su \textbf{memoria RAM local}. Para leer o modificar datos almacenados en otro nodo, los procesos deben enviar y recibir mensajes a través de una red de interconexión de alta velocidad.
+	
+	La implementación práctica integra particionamiento de datos, transporte físico de baja latencia y bibliotecas o entornos de ejecución especializados:
+	
+	\begin{enumerate}
+		\item \textbf{Particionamiento y distribución de datos:} El dominio del problema (matrices, arreglos multidimensionales, grafos o particiones de conjuntos de datos) se divide en subbloques asignados a distintos procesos o rangos. Cada nodo mantiene y procesa su subconjunto en su propia memoria local.
+		\item \textbf{Paso de mensajes explícito:} Los procesos intercambian información y puntos de sincronización mediante primitivas punto a punto (\texttt{send} / \texttt{recv}) o comunicaciones colectivas (\texttt{broadcast}, \texttt{scatter}, \texttt{gather}, \texttt{reduce}).
+		\item \textbf{Redes de interconexión de baja latencia:} En entornos de cómputo de alto rendimiento (HPC) se utilizan redes como InfiniBand, RoCE o Slingshot, apoyadas por protocolos de acceso directo a memoria remota (RDMA) que reducen la sobrecarga del sistema operativo.
+		\item \textbf{Modelos y capas de programación:}
+		\begin{itemize}
+			\item \textbf{Paso de mensajes explícito:} Estándares como \textbf{MPI} (\texttt{Open MPI}, \texttt{MPICH}) ofrecen control determinista sobre qué datos viajan, en qué momento y entre qué procesos.
+			\item \textbf{Espacio de direcciones global particionado (PGAS) y memoria compartida distribuida (DSM):} Lenguajes y bibliotecas como \texttt{Chapel} o \texttt{UPC++} proporcionan una vista lógica global sobre memoria que físicamente reside en distintos nodos.
+		\end{itemize}
+	\end{enumerate}
+	
+	\section{Análisis y ejemplos de sistemas con cómputo paralelo y memoria distribuida}
+	
+	\subsection{Análisis técnico: ventajas, retos y compensaciones}
+	
+	\begin{itemize}
+		\item \textbf{Escalabilidad de memoria y ancho de banda agregado:} Al incorporar nuevos nodos no solo aumentan los núcleos de procesamiento, sino también la capacidad total de memoria RAM y el ancho de banda acumulado hacia ella, superando el límite físico de un único bus de memoria compartida.
+		\item \textbf{Costo de comunicación y latencia de red:} Transferir datos a través de la red tiene una latencia órdenes de magnitud mayor que acceder a la memoria local. Si la granularidad del cómputo por iteración es pequeña frente al volumen de datos comunicados, el tiempo de red domina sobre el tiempo de cálculo y limita la aceleración paralela (\textit{speedup}).
+		\item \textbf{Balance de carga y sincronización:} En problemas con estructuras irregulares (como grafos dispersos o mallas adaptativas), una distribución desigual del trabajo provoca que los nodos más rápidos permanezcan inactivos esperando a los más lentos en operaciones colectivas o barreras globales.
+	\end{itemize}
+	
+	\subsection{Comparativa de sistemas y tecnologías de cómputo científico y analítica}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm}}
+			\toprule
+			\textbf{Sistema / Tecnología} & \textbf{Dominio principal} & \textbf{Modelo de memoria distribuida y ejecución} & \textbf{Caso de uso típico} \\
+			\midrule
+			\textbf{Supercómputo HPC (MPI + Slurm)} & Simulación física y cálculo numérico & Paso de mensajes explícito (\texttt{Open MPI}, \texttt{MPICH}) sobre topologías de red de ultra baja latencia con RDMA & Clústeres TOP500 (Frontier, Summit) ejecutando CFD, astrofísica y clima \\
+			\addlinespace
+			\textbf{Bibliotecas Numéricas Distribuidas (PETSc / ScaLAPACK)} & Álgebra lineal y solvers de EDPs & Matrices y vectores distribuidos en bloques 2D cíclicos o particiones de grafos por nodos & Solución de sistemas lineales masivos $Ax=b$ e inversión de eigenvalores \\
+			\addlinespace
+			\textbf{Entrenamiento IA Masivo (PyTorch FSDP / DeepSpeed ZeRO)} & Deep Learning a escala de billones de parámetros & Fragmentación de estados del optimizador, gradientes y parámetros (\textit{ZeRO Stage 3}) entre VRAM de múltiples nodos & Entrenamiento distribuido de modelos fundacionales (LLMs y visión) \\
+			\addlinespace
+			\textbf{Apache Spark} & Procesamiento masivo y analítica de datos & Abstracción de conjuntos de datos distribuidos (\texttt{RDD} / DataFrames) en la RAM de nodos ejecutores & Pipelines ETL masivos, minería de datos y agregaciones complejas en terabytes/petabytes \\
+			\addlinespace
+			\textbf{Ray Distributed Framework} & Cómputo paralelo y orquestación en Python & \textit{Distributed Object Store} (Plasma) por nodo en memoria compartida local con llamadas a tareas/actores remotos & Búsqueda distribuida de hiperparámetros (\texttt{Ray Tune}) y aprendizaje por refuerzo \\
+			\bottomrule
+		\end{tabularx}
+	\end{center}
+	
+	\subsection{Ejemplos representativos en operación}
+	
+	\begin{itemize}
+		\item \textbf{Simulación numérica en supercomputadoras (MPI / OpenFOAM / WRF):}
+		En herramientas como OpenFOAM (dinámica de fluidos) o WRF (pronóstico meteorológico), la malla física tridimensional se particiona geométricamente entre decenas o miles de nodos. Cada proceso en su nodo almacena exclusivamente las coordenadas y variables de estado (presión, velocidad, temperatura) de su subdominio en su memoria RAM local. Para resolver las ecuaciones en derivadas parciales discretizadas (método de volúmenes finitos), se sincronizan las celdas fantasma (\textit{halo} o \textit{ghost cells}) en cada iteración mediante primitivas no bloqueantes como \texttt{MPI\_Isend} e \texttt{MPI\_Irecv}, solapando el cómputo interno con la comunicación sobre redes InfiniBand.
+		
+		\item \textbf{Solución de sistemas de ecuaciones a escala (ScaLAPACK / PETSc):}
+		Para resolver matrices dispersas o densas que no caben en la memoria de un solo equipo, librerías como ScaLAPACK utilizan una distribución en bloques cíclicos 2D sobre una malla lógica de procesos. Cada nodo mantiene fragmentos matriciales locales y realiza cálculos numéricos (como factorizaciones LU o Cholesky) orquestando transferencias de bloques fila/columna mediante BLACS (\textit{Basic Linear Algebra Communication Subprograms}).
+		
+		\item \textbf{Entrenamiento distribuido de LLMs (PyTorch FSDP / DeepSpeed ZeRO-3):}
+		Los modelos de lenguaje con cientos de miles de millones de parámetros exceden la memoria VRAM de cualquier acelerador individual. En lugar de replicar el modelo completo en cada nodo (como en DDP clásico), \textit{Fully Sharded Data Parallel} (FSDP) o ZeRO fragmentan los pesos del modelo, los gradientes y los estados del optimizador (como los momentos de Adam) a lo largo de toda la memoria distribuida del clúster. Durante el paso hacia adelante (\textit{forward pass}), cada nodo solicita temporalmente las capas necesarias mediante colectivas \texttt{All-Gather} sobre la red (NCCL/RoCE), realiza la multiplicación de tensores y libera la memoria inmediatamente antes de pasar al siguiente bloque.
+		
+		\item \textbf{Procesamiento analítico distribuido en memoria (Apache Spark):}
+		A diferencia de esquemas clásicos basados en disco como Hadoop MapReduce, Spark mantiene colecciones de datos (\texttt{RDD}s o \texttt{DataFrames}) particionadas en la memoria principal de múltiples nodos trabajadores (\textit{executors}). Las operaciones que preservan partición (\texttt{map}, \texttt{filter}) se resuelven de forma 100\,\% local y paralela, mientras que las operaciones con dependencia amplia (\texttt{groupBy}, \texttt{join}) disparan una fase de \textit{shuffle} donde los registros se redistribuyen y enrutan por la red hacia los nodos correspondientes según el valor de una clave hash.
+		
+		\item \textbf{Sistemas de objetos distribuidos en memoria (Ray):}
+		Ray implementa un almacén de objetos en memoria compartida local (\textit{Plasma store}) en cada nodo físico. Cuando una tarea remota produce un tensor o un arreglo NumPy de gran tamaño, este se aloja en la memoria del nodo que lo generó. Si una tarea secundaria en otro nodo requiere ese valor, el sistema de transporte distribuido de Ray transfiere el bloque de memoria de manera transparente mediante llamadas gRPC optimizadas o RDMA, evitando serializaciones redundantes y permitiendo paralelizar cargas de trabajo dinámicas como el aprendizaje por refuerzo distribuido.
+	\end{itemize}
+	
+	\section{Casos de estudio en plataformas de consumo masivo}
+	
+	En los servicios web modernos y de transmisión multimedia en tiempo real, el cómputo paralelo y la memoria distribuida se implementan a través de microservicios, capas de caché en RAM y redes de entrega de contenido (CDN). Aunque no se programan mediante librerías de supercómputo tradicionales (como MPI), los principios teóricos de particionamiento de estado, sincronización explícita y ausencia de memoria física compartida son exactamente los mismos.
+	
+	\vspace{6pt}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm}}
+			\toprule
+			\textbf{Plataforma} & \textbf{Cómputo Paralelo} & \textbf{Memoria Distribuida (Hardware / Lógica)} & \textbf{Mecanismo de Intercomunicación} \\
+			\midrule
+			\textbf{Discord} & Procesamiento concurrente de eventos y mensajes en cientos de miles de hilos ligeros dentro de la VM de Erlang (BEAM). & Estado de presencia, sesiones de voz y canales particionados en la RAM privada de decenas de servidores interconectados (\textit{guilds}). & Paso de mensajes explícito mediante TCP interno entre nodos BEAM y llamadas gRPC a servicios auxiliares. \\
+			\addlinespace
+			\textbf{YouTube} & Transcodificación paralela por fragmentos temporales/espaciales usando aceleradores (VPU / ASICs) y clústeres de cómputo masivo. & Bases de datos distribuidas con caché en RAM (capas Bigtable/Spanner) y memoria RAM perimetral en nodos CDN de borde (\textit{Edge Caching}). & RPC interno propietario (Stubby / gRPC) y orquestación declarativa de contenedores mediante Google Borg. \\
+			\addlinespace
+			\textbf{Twitch} & Segmentación y codificación concurrente de flujos de video a múltiples resoluciones en hardware dedicado con latencia subsegundo. & Nodos de borde perimetrales mantienen en RAM los últimos segmentos de video en vivo y las tablas de enrutamiento dinámico del chat. & Protocolos Pub/Sub distribuidos en red (\textit{chat fan-out}) y túneles de streaming optimizados vía UDP/TCP. \\
+			\bottomrule
+		\end{tabularx}
+	\end{center}
+	
+	\vspace{8pt}
+	
+	\subsection*{Detalle de implementación en producción}
+	
+	\begin{itemize}
+		\item \textbf{Discord (Concurrencia con modelo de actores y ScyllaDB):} Cada servidor de chat (\textit{guild}) opera como un actor independiente en el clúster. La memoria no se comparte entre nodos físicos; cuando un usuario envía un mensaje a un canal concurrido, el nodo que gestiona el canal utiliza bibliotecas internas de transporte (como \texttt{Manifold}) para propagar el evento hacia los nodos que alojan las conexiones WebSocket de los usuarios destinatarios.
+		\item \textbf{YouTube (Pipeline de transcodificación distribuida):} La ingesta de archivos de video se descompone en tareas atómicas paralelas. Varios nodos procesan bloques de video independientes sin consultar la memoria de los demás. La sincronización final y el almacenamiento de metadatos se gestionan mediante coordinación distribuida, alimentando cachés perimetrales distribuidas que sirven el contenido desde la RAM del servidor más cercano al usuario.
+		\item \textbf{Twitch (Arquitectura de chat \textit{fan-out} y distribución en vivo):} Para soportar salas con más de 100\,000 espectadores simultáneos, Twitch implementa clústeres en Go organizados en árboles de publicación/suscripción. El mensaje original se distribuye por la red hacia los servidores de borde, los cuales mantienen en su memoria local únicamente la porción de sockets activos de los espectadores que tienen asignados.
+	\end{itemize}
+	
+\end{document}

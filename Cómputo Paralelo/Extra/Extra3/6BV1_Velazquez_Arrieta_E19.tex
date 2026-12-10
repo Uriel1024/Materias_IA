@@ -1,0 +1,147 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish, english]{babel}
+\else
+\usepackage{fontspec}
+\usepackage[spanish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\fi
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{pdflscape}
+\usepackage{hyperref}
+
+\definecolor{ipn}{RGB}{108, 29, 69}
+\definecolor{escom}{RGB}{0, 102, 153}
+\definecolor{rowgray}{RGB}{246, 247, 249}
+
+\newcommand{\hrules}{\rule{\linewidth}{0.5mm}}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushleft}
+				\includegraphics[width=0.85\textwidth]{logo_ipn.png}
+			\end{flushleft}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.5\textwidth}
+			\centering
+			{\scshape\Large Instituto Politécnico Nacional} \\[0.3cm]
+			{\scshape\large Escuela Superior de Cómputo}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.2\textwidth}
+			\begin{flushright}
+				\includegraphics[width=0.85\textwidth]{logo_escom.png}
+			\end{flushright}
+		\end{minipage}
+		
+		\vspace{1.5cm}
+		
+		{\large\textbf{Ingeniería en Inteligencia Artificial}} \\[1.5cm]
+		
+		{\Large\textbf{Cómputo Paralelo}} \\[2cm]
+		
+		\hrules
+		\vspace{0.4cm}
+		{\huge\bfseries 
+			E19. Memoria compartida vs. Memoria distribuida
+		} \\[0.4cm]
+		\hrules
+		\vspace{2.5cm}
+		
+		% --- INFORMACIÓN PERSONAL ---
+		\begin{minipage}{0.8\textwidth}
+			\begin{flushleft} \large
+				\textbf{Profesor:} \\
+				José Alfredo Jimenez Benitez  
+				\\[1cm]
+				\textbf{Alumno:} \\
+				Velázquez Arrieta Eduardo Uriel
+			\end{flushleft}
+		\end{minipage}
+		
+		\vfill
+		
+		{\large Fecha de entrega: 3 de Diciembre 2026}
+		
+	\end{titlepage}
+	
+	\begin{landscape}
+		\section*{Comparación entre Sistemas de Cómputo Paralelo: Memoria Compartida vs. Memoria Distribuida}
+		
+		En el diseño de arquitecturas paralelas, la organización del espacio de direcciones determina cómo los procesadores acceden a los datos, cómo se sincronizan las tareas y cuál es el límite de escalabilidad del sistema. La siguiente tabla contrasta ambos paradigmas a través de seis dimensiones técnicas fundamentales.
+		
+		\vspace{0.4cm}
+		
+		\renewcommand{\arraystretch}{1.45}
+		\small
+		\begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+			\toprule
+			\rowcolor{ipn}
+			\textcolor{white}{\textbf{Paradigma / Arquitectura}} & 
+			\textcolor{white}{\textbf{Espacio de Direcciones y Acceso}} & 
+			\textcolor{white}{\textbf{Mecanismo de Comunicación}} & 
+			\textcolor{white}{\textbf{Sincronización y Coherencia}} & 
+			\textcolor{white}{\textbf{Escalabilidad y Hardware}} & 
+			\textcolor{white}{\textbf{Modelos de Programación}} \\
+			\midrule
+			
+			\textbf{Memoria Compartida} \newline (UMA / SMP y NUMA) & 
+			Todos los núcleos o procesadores comparten un único espacio de direcciones global. Cualquier hilo puede leer o escribir directamente en cualquier posición de memoria física. & 
+			Implícita mediante lectura y escritura de variables compartidas en memoria RAM. Latencia muy baja (nanosegundos) y alto ancho de banda interno. & 
+			Explícita por el programador usando candados (\textit{mutex}), semáforos y barreras para evitar condiciones de carrera. Requiere protocolos de coherencia de caché por hardware (p. ej., MESI). & 
+			Limitada por la contención en el bus o interconexión de memoria (típicamente decenas a pocos cientos de núcleos en un solo nodo). & 
+			OpenMP, POSIX Threads (Pthreads), C++11/20 \texttt{std::thread}, Intel TBB, Java Concurrency. \\
+			\midrule
+			
+			\rowcolor{rowgray}
+			\textbf{Memoria Distribuida} \newline (NORMA / Clústeres y MPP) & 
+			Cada nodo posee su propia memoria local privada con espacio de direcciones independiente. Un procesador no puede acceder directamente a la memoria RAM de otro nodo. & 
+			Explícita mediante paso de mensajes (\textit{send/receive}) a través de redes de interconexión de alta velocidad (InfiniBand, Omni-Path, Ethernet). Mayor latencia (microsegundos). & 
+			Implícita dentro de las operaciones de paso de mensajes (bloqueantes o no bloqueantes) y barreras colectivas (\texttt{MPI\_Barrier}). No existe coherencia de caché entre nodos. & 
+			Alta escalabilidad; permite acoplar miles o millones de nodos independientes agregando memoria y capacidad de cómputo de forma lineal. & 
+			MPI (Open MPI, MPICH), Apache Spark, MapReduce, Charm++, Erlang/Elixir. \\
+			\bottomrule
+		\end{tabularx}
+		
+		\vspace{0.6cm}
+		
+		\newpage
+		\section*{Ejemplos de Sistemas Representativos}
+		
+	\begin{itemize}
+		\item \textbf{Sistemas de Memoria Compartida (Todo ocurre dentro de un mismo equipo/servidor):}
+		\begin{itemize}
+			\item \textbf{Videojuegos modernos y motores gráficos en PC o consolas (PS5 / Xbox Series X):} Mientras un núcleo del procesador calcula la física y colisiones, otro gestiona la inteligencia artificial de los enemigos y otro prepara el audio, todos leyendo y modificando al instante el mismo mapa y estado del juego en la memoria RAM compartida.
+			\item \textbf{Edición de video 4K/8K y renderizado 3D (DaVinci Resolve, Adobe Premiere, Blender):} Al exportar un proyecto, todos los núcleos del procesador y los bloques de la tarjeta gráfica acceden simultáneamente al mismo fotograma cargado en memoria para aplicar filtros de color, efectos y compresión en tiempo real.
+			\item \textbf{Bases de datos transaccionales de alta velocidad en memoria (SAP HANA, Redis):} Utilizadas por bancos y bolsas de valores para validar miles de pagos con tarjeta o transacciones financieras por segundo, donde múltiples hilos consultan y actualizan los saldos en una misma memoria RAM de gran capacidad.
+		\end{itemize}
+		
+		\item \textbf{Sistemas de Memoria Distribuida (Miles de servidores trabajando en red):}
+		\begin{itemize}
+			\item \textbf{Entrenamiento de Modelos Grandes de Lenguaje e IA (ChatGPT, Gemini, Claude):} Un solo servidor no tiene suficiente memoria para almacenar billones de parámetros; el modelo y los datos se dividen entre miles de servidores interconectados que se envían gradientes y resultados parciales por red durante semanas.
+			\item \textbf{Pronóstico meteorológico y simulación de huracanes (SMN, NOAA, ECMWF):} La atmósfera terrestre se divide en millones de celdas geográficas repartidas entre miles de nodos de un clúster; cada nodo calcula el clima de su región en su propia memoria y envía los datos de frontera (viento, presión, temperatura) a los nodos vecinos.
+			\item \textbf{Motores de búsqueda y plataformas de streaming (Google Search, Netflix, Spotify):} Cuando realizas una búsqueda o pides una recomendación, cientos de servidores independientes buscan en su propia porción local del índice de internet o del catálogo y envían sus mejores resultados para ensamblar la respuesta final en milisegundos.
+		\end{itemize}
+	\end{itemize}
+		
+	\end{landscape}
+	
+\end{document}

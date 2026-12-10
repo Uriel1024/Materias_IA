@@ -1,0 +1,111 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\definecolor{primary}{RGB}{30, 58, 138}
+\definecolor{secondary}{RGB}{71, 85, 105}
+
+\usepackage[colorlinks=true, linkcolor=primary, urlcolor=primary]{hyperref}
+
+\title{\textbf{\LARGE Métodos para la Determinación de la Factibilidad Técnica en Ingeniería de Software}}
+\author{Ingeniería de Software y Arquitectura de Sistemas}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+La factibilidad técnica evalúa si una solución de software puede implementarse considerando las restricciones de tecnología, arquitectura, infraestructura, tiempo y competencias del equipo. Este documento sintetiza los principales métodos analíticos, experimentales y de gestión utilizados en la industria para mitigar el riesgo técnico antes y durante las fases tempranas del ciclo de vida del software.
+\end{abstract}
+
+\vspace{0.5em}
+
+\section{Introducción}
+Determinar la factibilidad técnica implica responder a una pregunta operativa fundamental: \textit{¿Es posible construir la solución con el stack propuesto, dentro de los límites de rendimiento, escalabilidad y capacidades disponibles, sin comprometer la viabilidad operativa?}
+
+Para reducir la incertidumbre, los equipos emplean una combinación de experimentación práctica, modelado arquitectónico, evaluación de recursos y pruebas cuantitativas.
+
+\section{Métodos Experimentales y Prototipado}
+
+\begin{itemize}
+    \item \textbf{Prueba de Concepto (Proof of Concept - PoC):} Implementación mínima, aislada y típicamente desechable, orientada a responder si un desafío técnico crítico tiene solución viable. Se enfoca en cuellos de botella específicos, como la integración con APIs externas de baja confiabilidad, viabilidad de modelos de aprendizaje automático o algoritmos con restricciones estrictas de latencia.
+    
+    \item \textbf{Bala Trazadora (\textit{Tracer Bullet}):} Construcción de una porción delgada pero completa de la arquitectura de extremo a extremo (interfaz de usuario, capa lógica, persistencia e infraestructura). Valida la comunicación y coherencia del sistema completo en el entorno real de despliegue antes de implementar el grueso de las reglas de negocio.
+
+    \item \textbf{Soluciones Spike (\textit{Spikes}):} Periodos breves y delimitados en tiempo (\textit{timeboxed}, habitualmente de uno a tres días) asignados dentro de marcos ágiles (como Scrum o XP) para investigar una dependencia, probar un controlador o resolver una duda técnica puntual que desbloquee la estimación de historias de usuario.
+\end{itemize}
+
+\section{Evaluación de Arquitectura y Métodos Analíticos}
+
+\begin{itemize}
+    \item \textbf{Método ATAM (\textit{Architecture Tradeoff Analysis Method}):} Desarrollado por el Software Engineering Institute (SEI), evalúa formalmente las decisiones de diseño arquitectónico frente a atributos de calidad específicos (latencia, disponibilidad, seguridad, mantenibilidad). Permite identificar compensaciones críticas (\textit{trade-offs}) y puntos de sensibilidad antes de iniciar el desarrollo a gran escala.
+
+    \item \textbf{Matrices de Decisión Multicriterio (Pugh Matrix):} Evaluación cuantitativa de tecnologías o plataformas alternativas ponderando factores clave:
+    \begin{itemize}
+        \item Madurez de la comunidad y soporte de versiones de soporte a largo plazo (LTS).
+        \item Curva de aprendizaje y adopción por parte del equipo.
+        \item Rendimiento de entrada/salida (I/O) y huella de memoria.
+        \item Ecosistema de dependencias y compatibilidad.
+    \end{itemize}
+
+    \item \textbf{Auditoría de Deuda Técnica y Dependencias:} Inspección sistemática de componentes de terceros, evaluando licencias de software (MIT, Apache 2.0, GPL), frecuencia de mantenimiento, vulnerabilidades conocidas (CVEs) y compatibilidad entre entornos de ejecución.
+\end{itemize}
+
+\section{Benchmarking y Pruebas Cuantitativas Tempranas}
+
+\begin{itemize}
+    \item \textbf{Pruebas de Carga Sintéticas:} Simulación de concurrencia y volumen de datos en etapas iniciales para corroborar que los componentes base (gestión de conexiones, serialización, hilos de ejecución) cumplan con los requisitos no funcionales (peticiones por segundo, latencias $p95$ y $p99$).
+
+    \item \textbf{Medición de Restricciones Físicas:} Evaluación del consumo de memoria RAM, ciclos de CPU, I/O de almacenamiento y ancho de banda en entornos representativos de producción o contenedores mínimos.
+\end{itemize}
+
+\section{Evaluación de Capacidades y Gobernanza}
+
+\begin{itemize}
+    \item \textbf{Análisis de Brecha de Habilidades (\textit{Skills Gap Analysis}):} Valoración de las competencias técnicas del equipo frente al stack requerido. Determina si los tiempos de capacitación requeridos son compatibles con el cronograma del proyecto.
+
+    \item \textbf{Viabilidad de Cumplimiento e Infraestructura:} Verificación de restricciones normativas y de despliegue, tales como regulaciones de privacidad (GDPR, HIPAA), certificaciones de seguridad (PCI-DSS) y disponibilidad de infraestructura en nube o en instalaciones locales (\textit{on-premise}).
+\end{itemize}
+
+\section{Comparativa de Métodos}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.2cm} X p{4.2cm}}
+\toprule
+\textbf{Método} & \textbf{Objetivo Principal} & \textbf{Momento Óptimo} \\
+\midrule
+\textbf{Proof of Concept (PoC)} & Validar la viabilidad de un algoritmo o integración crítica. & Alta incertidumbre sobre una tecnología concreta. \\
+\addlinespace
+\textbf{Spike} & Adquirir conocimiento técnico acotado de forma rápida. & Historias de usuario complejas en sprints ágiles. \\
+\addlinespace
+\textbf{Tracer Bullet} & Confirmar conectividad y flujo entre capas de extremo a extremo. & Fase inicial de definición de la arquitectura base. \\
+\addlinespace
+\textbf{ATAM / Pugh Matrix} & Evaluar compensaciones arquitectónicas y selección de stack. & Decisiones estructurales costosas de revertir. \\
+\addlinespace
+\textbf{Benchmarking Temprano} & Comprobar cumplimiento de requisitos no funcionales estrictos. & Proyectos con alta demanda de concurrencia o recursos mínimos. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen comparativo de métodos de factibilidad técnica.}
+\label{tab:metodos_factibilidad}
+\end{table}
+
+\section{Conclusión}
+La evaluación de factibilidad técnica no es una actividad única ni aislada, sino un proceso iterativo de reducción de incertidumbre. La combinación oportuna de análisis formal (como ATAM y matrices de decisión) con validaciones empíricas tempranas (PoC, \textit{spikes} y pruebas de carga) garantiza que los proyectos de software avancen sobre bases operativas y técnicas sólidas.
+
+\end{document}

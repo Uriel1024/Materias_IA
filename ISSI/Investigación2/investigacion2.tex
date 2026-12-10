@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Estimación de Software: Puntos de Función y COCOMO}
+\author{}
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section{Puntos de Función}
+	
+	Los \textbf{Puntos de Función (PF)} son una métrica que permite
+	estimar el tamaño de un sistema de software a partir de la
+	funcionalidad que ofrece al usuario, independientemente del
+	lenguaje de programación utilizado.
+	
+	Se consideran cinco componentes:
+	
+	\begin{itemize}
+		\item \textbf{EI:} Entradas externas.
+		\item \textbf{EO:} Salidas externas.
+		\item \textbf{EQ:} Consultas externas.
+		\item \textbf{ILF:} Archivos lógicos internos.
+		\item \textbf{EIF:} Archivos de interfaz externa.
+	\end{itemize}
+	
+	Cada componente se clasifica según su complejidad
+	(baja, media o alta) y se multiplica por un peso asignado.
+	
+	La suma de estos valores produce los puntos de función
+	sin ajustar:
+	
+	\[
+	PFSA = \sum_{i=1}^{5} N_i W_i
+	\]
+	
+	Donde:
+	\begin{itemize}
+		\item $N_i$: cantidad de componentes de cada tipo.
+		\item $W_i$: peso correspondiente a su complejidad.
+	\end{itemize}
+	
+	En el método clásico, los puntos ajustados se calculan mediante:
+	
+	\[
+	PF = PFSA \times \left(0.65 + 0.01 \sum_{i=1}^{14} F_i\right)
+	\]
+	
+	Donde $F_i$ representa el nivel de influencia de cada uno
+	de los 14 factores generales del sistema, con valores de 0 a 5.
+	
+	\textbf{Objetivo:} estimar el tamaño funcional del software,
+	apoyar la planificación y facilitar el cálculo de costos
+	y esfuerzo.
+	
+	\section{COCOMO}
+	
+	COCOMO (\textit{Constructive Cost Model}) es un modelo
+	de estimación que permite calcular el esfuerzo, el tiempo
+	de desarrollo y el personal necesario para construir
+	un sistema de software.
+	
+	El modelo COCOMO clásico utiliza el tamaño del programa,
+	expresado en miles de líneas de código (KLOC).
+	
+	\subsection{Modelo básico}
+	
+	El esfuerzo estimado se calcula mediante:
+	
+	\[
+	E = a(KLOC)^b
+	\]
+	
+	El tiempo de desarrollo se estima con:
+	
+	\[
+	T = c(E)^d
+	\]
+	
+	Donde:
+	\begin{itemize}
+		\item $E$: esfuerzo en personas-mes.
+		\item $T$: tiempo de desarrollo en meses.
+		\item $KLOC$: miles de líneas de código.
+		\item $a,b,c,d$: coeficientes según el tipo de proyecto.
+	\end{itemize}
+	
+	\subsection{Tipos de proyecto}
+	
+	\begin{itemize}
+		\item \textbf{Orgánico:} proyectos pequeños y sencillos,
+		con equipos experimentados.
+		\item \textbf{Semilibre (semidetached):} proyectos de
+		complejidad y experiencia intermedias.
+		\item \textbf{Empotrado (embedded):} proyectos con
+		restricciones estrictas de hardware, software o entorno.
+	\end{itemize}
+	
+	\subsection{Modelos de COCOMO}
+	
+	\begin{itemize}
+		\item \textbf{Básico:} utiliza principalmente el tamaño
+		del software.
+		\item \textbf{Intermedio:} incorpora factores de costo
+		relacionados con el producto, el equipo y el proyecto.
+		\item \textbf{Detallado:} considera factores adicionales
+		por fases del desarrollo.
+	\end{itemize}
+	
+	\textbf{Objetivo:} estimar el esfuerzo, la duración y los
+	recursos necesarios para desarrollar un proyecto de software.
+	
+	\section{Diferencia principal}
+	
+	\begin{itemize}
+		\item \textbf{Puntos de Función:} miden el tamaño funcional
+		del sistema según lo que hace.
+		\item \textbf{COCOMO:} estima el esfuerzo y el tiempo de
+		desarrollo a partir del tamaño del software y otros factores.
+	\end{itemize}
+	
+\end{document} 
